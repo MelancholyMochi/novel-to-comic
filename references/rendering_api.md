@@ -424,9 +424,15 @@ After all panels are rendered, assemble them into pages and add text — program
 Use PIL/Pillow to combine individual panel renders into full comic pages:
 
 - Each panel is cropped to its shot-appropriate aspect ratio (see `references/director_workflow.md` Stage 9 for the shot-to-ratio mapping)
-- Panels are arranged in reading order on a page canvas with gutters and margins
-- Panel width allocation is proportional to row height × target aspect ratio
-- Export full-page PNGs to a `pages/` directory
+- Panels are arranged in reading order on a page canvas with gutters and margins.
+- If `layout_grid.rows` or `pre_splash_row` is present, the assembler uses row `height_fraction`, `columns`, and panel IDs.
+- If resolved `panel_polygons` are present, the assembler clips panels to those polygon masks.
+- If layout metadata is absent or incomplete, the assembler falls back to automatic row layout.
+- Export full-page PNGs to `08_pages/`; add `--pdf` and/or `--cbz` for packaged reading copies.
+
+```bash
+python3 scripts/assemble_pages.py 05_storyboard/storyboard.json 07_renders 08_pages --pdf --cbz
+```
 
 **No AI is used for assembly.** AI compositing is unreliable for precise layout and introduces artifacts at panel boundaries.
 

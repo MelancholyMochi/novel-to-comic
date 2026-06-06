@@ -21,6 +21,34 @@ def run(cmd: list[str], cwd: Path) -> None:
         raise SystemExit(result.returncode)
 
 
+def write_panel_placeholders(storyboard_path: Path, render_dir: Path) -> None:
+    from PIL import Image, ImageDraw
+
+    storyboard = json.loads(storyboard_path.read_text(encoding="utf-8"))
+    render_dir.mkdir(parents=True, exist_ok=True)
+    colors = [
+        (54, 64, 74),
+        (94, 76, 58),
+        (42, 88, 92),
+        (118, 56, 64),
+        (80, 82, 58),
+        (66, 66, 102),
+    ]
+    index = 0
+    for page in storyboard.get("pages", []):
+        for panel in page.get("panels", []):
+            panel_id = panel.get("panel_id")
+            if not panel_id:
+                continue
+            color = colors[index % len(colors)]
+            image = Image.new("RGB", (832, 1248), color)
+            draw = ImageDraw.Draw(image)
+            draw.rectangle([24, 24, 808, 1224], outline=(235, 235, 225), width=6)
+            draw.text((48, 48), str(panel_id), fill=(245, 245, 235))
+            image.save(render_dir / f"{panel_id}_v001.png")
+            index += 1
+
+
 def main() -> int:
     skill_dir = Path(__file__).resolve().parents[1]
     sample_scene = skill_dir / "examples" / "sample_scene.txt"
@@ -185,6 +213,30 @@ def main() -> int:
         style_approval = artifact_path(project_dir, "style_approval.json")
         if json.loads(style_approval.read_text(encoding="utf-8")).get("status") != "approved":
             raise SystemExit("Expected style_sample gate approval in smoke test")
+
+        output_pages_dir = project_dir / "08_pages"
+        write_panel_placeholders(sample_storyboard, output_renders_dir)
+        run(
+            [
+                sys.executable,
+                str(skill_dir / "scripts" / "assemble_pages.py"),
+                str(sample_storyboard),
+                str(output_renders_dir),
+                str(output_pages_dir),
+                "--pdf",
+                "--cbz",
+                "--export-stem",
+                "smoke_test_pages",
+            ],
+            skill_dir,
+        )
+        for assembled_output in (
+            output_pages_dir / "page_01.png",
+            output_pages_dir / "smoke_test_pages.pdf",
+            output_pages_dir / "smoke_test_pages.cbz",
+        ):
+            if not assembled_output.exists() or assembled_output.stat().st_size <= 0:
+                raise SystemExit(f"Expected assembled page output: {assembled_output}")
 
         export_dir = tmp_dir / "novel-to-comic-export"
         run(

@@ -112,6 +112,12 @@ Create manual render jobs:
 python3 scripts/render_panels.py examples/sample_storyboard.json renders --backend manual
 ```
 
+Assemble rendered panels into page PNGs, with optional PDF/CBZ export:
+
+```bash
+python3 scripts/assemble_pages.py projects/sample/05_storyboard/storyboard.json projects/sample/07_renders projects/sample/08_pages --pdf --cbz
+```
+
 Lock an approved storyboard into a render package:
 
 ```bash

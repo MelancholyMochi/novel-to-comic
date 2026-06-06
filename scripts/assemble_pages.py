@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +19,7 @@ MARGIN = 40
 GUTTER = 16
 CONTENT_W = PAGE_W - 2 * MARGIN
 CONTENT_H = PAGE_H - 2 * MARGIN
+ASPECT_RATIO_MAP = {"16:9": 16 / 9, "3:2": 3 / 2, "2:3": 2 / 3, "9:16": 9 / 16, "1:1": 1.0}
 
 # ── Font setup ─────────────────────────────────────────────────
 DIALOGUE_FONT_SIZE = 22
@@ -49,6 +50,193 @@ FONT_PAGE = _load_font(PAGE_NUM_FONT_SIZE)
 
 
 # ── Layout engine ──────────────────────────────────────────────
+
+def _positive_float(value: Any) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if number > 0 else None
+
+
+def _allocate_pixels(total: int, weights: list[float]) -> list[int]:
+    if not weights:
+        return []
+    clean_weights = [weight if weight > 0 else 0 for weight in weights]
+    weight_total = sum(clean_weights)
+    if weight_total <= 0:
+        clean_weights = [1.0] * len(weights)
+        weight_total = float(len(weights))
+
+    sizes = [max(1, int(total * weight / weight_total)) for weight in clean_weights]
+    delta = total - sum(sizes)
+    index = 0
+    while delta != 0 and sizes:
+        slot = index % len(sizes)
+        if delta > 0:
+            sizes[slot] += 1
+            delta -= 1
+        elif sizes[slot] > 1:
+            sizes[slot] -= 1
+            delta += 1
+        index += 1
+        if index > len(sizes) * max(total, 1) * 2:
+            break
+    return sizes
+
+
+def _panel_index_by_id(panels: list[dict]) -> dict[str, int]:
+    return {
+        str(panel.get("panel_id")): index
+        for index, panel in enumerate(panels)
+        if panel.get("panel_id")
+    }
+
+
+def _layout_row_specs(layout_grid: Any) -> list[dict[str, Any]]:
+    if not isinstance(layout_grid, dict):
+        return []
+    specs: list[dict[str, Any]] = []
+    pre_splash_row = layout_grid.get("pre_splash_row")
+    if isinstance(pre_splash_row, dict):
+        specs.append(pre_splash_row)
+    rows = layout_grid.get("rows")
+    if isinstance(rows, list):
+        specs.extend(row for row in rows if isinstance(row, dict))
+    return specs
+
+
+def _row_height_weights(row_specs: list[dict[str, Any]]) -> list[float]:
+    explicit: list[float | None] = [_positive_float(row.get("height_fraction")) for row in row_specs]
+    specified_total = sum(value for value in explicit if value is not None)
+    missing_count = sum(1 for value in explicit if value is None)
+    if specified_total <= 0:
+        return [1.0] * len(row_specs)
+    if missing_count and specified_total < 1:
+        auto_weight = (1 - specified_total) / missing_count
+    else:
+        auto_weight = 1.0
+    return [value if value is not None else auto_weight for value in explicit]
+
+
+def _column_weights(row_spec: dict[str, Any], panel_count: int) -> list[float]:
+    columns = row_spec.get("columns")
+    if isinstance(columns, list) and len(columns) == panel_count:
+        weights = [_positive_float(value) or 0 for value in columns]
+        if sum(weights) > 0:
+            return weights
+    return [1.0] * panel_count
+
+
+def layout_page_from_grid_rows(page_data: dict, panels: list[dict]) -> list[dict[str, Any]]:
+    """Use storyboard layout_grid rows/pre_splash_row when present."""
+    row_specs = _layout_row_specs(page_data.get("layout_grid"))
+    if not row_specs:
+        return []
+
+    panel_indices = _panel_index_by_id(panels)
+    expected_ids = set(panel_indices)
+    ordered_rows: list[list[str]] = []
+    seen_ids: list[str] = []
+    for row in row_specs:
+        panel_ids = [str(panel_id) for panel_id in row.get("panels", []) if panel_id]
+        if not panel_ids or any(panel_id not in panel_indices for panel_id in panel_ids):
+            return []
+        ordered_rows.append(panel_ids)
+        seen_ids.extend(panel_ids)
+
+    if set(seen_ids) != expected_ids or len(seen_ids) != len(set(seen_ids)):
+        return []
+
+    row_heights = _allocate_pixels(CONTENT_H - (len(ordered_rows) - 1) * GUTTER, _row_height_weights(row_specs))
+    geometry: list[dict[str, Any]] = []
+    y = MARGIN
+    for row_spec, panel_ids, row_h in zip(row_specs, ordered_rows, row_heights):
+        cell_widths = _allocate_pixels(
+            CONTENT_W - (len(panel_ids) - 1) * GUTTER,
+            _column_weights(row_spec, len(panel_ids)),
+        )
+        x = MARGIN
+        for panel_id, cell_w in zip(panel_ids, cell_widths):
+            geometry.append(
+                {
+                    "panel_index": panel_indices[panel_id],
+                    "x": x,
+                    "y": y,
+                    "w": cell_w,
+                    "h": row_h,
+                }
+            )
+            x += cell_w + GUTTER
+        y += row_h + GUTTER
+    return geometry
+
+
+def _valid_point(point: Any) -> bool:
+    return (
+        isinstance(point, list)
+        and len(point) == 2
+        and isinstance(point[0], (int, float))
+        and isinstance(point[1], (int, float))
+    )
+
+
+def layout_page_from_polygons(page_data: dict, panels: list[dict]) -> list[dict[str, Any]]:
+    """Use resolved polygon geometry; images are clipped to the polygon mask."""
+    layout_grid = page_data.get("layout_grid")
+    if not isinstance(layout_grid, dict):
+        return []
+    panel_polygons = layout_grid.get("panel_polygons")
+    if not isinstance(panel_polygons, list):
+        return []
+
+    panel_indices = _panel_index_by_id(panels)
+    expected_ids = set(panel_indices)
+    page_size = layout_grid.get("page_size") if isinstance(layout_grid.get("page_size"), dict) else {}
+    source_w = _positive_float(page_size.get("width")) or PAGE_W
+    source_h = _positive_float(page_size.get("height")) or PAGE_H
+    scale_x = PAGE_W / source_w
+    scale_y = PAGE_H / source_h
+
+    by_panel_id: dict[str, dict[str, Any]] = {}
+    for polygon in panel_polygons:
+        if not isinstance(polygon, dict) or not polygon.get("panel_id"):
+            return []
+        panel_id = str(polygon["panel_id"])
+        points = polygon.get("points")
+        if panel_id not in panel_indices or not isinstance(points, list) or len(points) < 3:
+            return []
+        scaled_points = [
+            [int(round(point[0] * scale_x)), int(round(point[1] * scale_y))]
+            for point in points
+            if _valid_point(point)
+        ]
+        if len(scaled_points) != len(points):
+            return []
+        xs = [point[0] for point in scaled_points]
+        ys = [point[1] for point in scaled_points]
+        left = max(0, min(xs))
+        top = max(0, min(ys))
+        right = min(PAGE_W, max(xs))
+        bottom = min(PAGE_H, max(ys))
+        if right <= left or bottom <= top:
+            return []
+        by_panel_id[panel_id] = {
+            "panel_index": panel_indices[panel_id],
+            "x": left,
+            "y": top,
+            "w": right - left,
+            "h": bottom - top,
+            "polygon_points": scaled_points,
+        }
+
+    if set(by_panel_id) != expected_ids:
+        return []
+
+    reading_order = layout_grid.get("reading_order")
+    if isinstance(reading_order, list) and set(str(panel_id) for panel_id in reading_order) == expected_ids:
+        return [by_panel_id[str(panel_id)] for panel_id in reading_order]
+    return [by_panel_id[str(panel.get("panel_id"))] for panel in panels if panel.get("panel_id")]
 
 def _row_structure(panels: list[dict]) -> list[list[int]]:
     """Decide which panels go in which rows. Returns list of row panel-index lists."""
@@ -85,22 +273,20 @@ def _row_structure(panels: list[dict]) -> list[list[int]]:
 
 def _panel_cell_size(ar: str, row_height: int) -> tuple[int, int]:
     """Given a target row height, compute panel width preserving aspect ratio."""
-    ratio_map = {"16:9": 16/9, "3:2": 3/2, "2:3": 2/3, "9:16": 9/16, "1:1": 1.0}
-    ratio = ratio_map.get(ar, 2/3)
+    ratio = ASPECT_RATIO_MAP.get(ar, 2 / 3)
     cell_w = int(row_height * ratio)
     return cell_w, row_height
 
 
-def layout_page(panels: list[dict]) -> list[dict]:
+def layout_page_auto(panels: list[dict]) -> list[dict[str, Any]]:
     """Compute pixel geometry for each panel, preserving exact aspect ratios."""
-    ratio_map = {"16:9": 16/9, "3:2": 3/2, "2:3": 2/3, "9:16": 9/16, "1:1": 1.0}
     rows = _row_structure(panels)
     n_rows = len(rows)
 
     # Build panel aspect ratios
     panel_ars = []
     for p in panels:
-        panel_ars.append(ratio_map.get(p.get("aspect_ratio", "2:3"), 2/3))
+        panel_ars.append(ASPECT_RATIO_MAP.get(p.get("aspect_ratio", "2:3"), 2 / 3))
 
     # Find row heights that make all rows fit CONTENT_W exactly.
     # For each row: sum(ar_i * row_h) + gutters = CONTENT_W
@@ -155,6 +341,31 @@ def layout_page(panels: list[dict]) -> list[dict]:
         y += row_h + GUTTER
 
     return geometry
+
+
+def layout_page(page_data: dict, panels: list[dict]) -> list[dict[str, Any]]:
+    return (
+        layout_page_from_polygons(page_data, panels)
+        or layout_page_from_grid_rows(page_data, panels)
+        or layout_page_auto(panels)
+    )
+
+
+def cover_crop_image(img: Image.Image, cell_w: int, cell_h: int) -> Image.Image:
+    img_ar = img.width / img.height
+    cell_ar = cell_w / cell_h
+
+    if img_ar > cell_ar:
+        new_h = cell_h
+        new_w = int(cell_h * img_ar)
+    else:
+        new_w = cell_w
+        new_h = int(cell_w / img_ar)
+
+    img = img.resize((new_w, new_h), Image.LANCZOS)
+    left = (new_w - cell_w) // 2
+    top = (new_h - cell_h) // 2
+    return img.crop((left, top, left + cell_w, top + cell_h))
 
 
 # ── Lettering ──────────────────────────────────────────────────
@@ -352,13 +563,13 @@ def assemble_page(
     output_path: Path,
     page_num: int,
     total_pages: int,
-):
+) -> Path:
     """Build one comic page from its panels."""
     canvas = Image.new("RGBA", (PAGE_W, PAGE_H), (252, 248, 242, 255))
     draw = ImageDraw.Draw(canvas, "RGBA")
 
     panels = page_data["panels"]
-    geo = layout_page(panels)
+    geo = layout_page(page_data, panels)
 
     for g in geo:
         pi = g["panel_index"]
@@ -373,37 +584,28 @@ def assemble_page(
 
         img = Image.open(img_path).convert("RGBA")
 
-        # Scale to fill cell (cover), then crop excess
         cell_w, cell_h = g["w"], g["h"]
-        img_ar = img.width / img.height
-        cell_ar = cell_w / cell_h
+        img = cover_crop_image(img, cell_w, cell_h)
 
-        if img_ar > cell_ar:
-            # Image wider — fit to height, crop sides
-            new_h = cell_h
-            new_w = int(cell_h * img_ar)
-        else:
-            # Image taller — fit to width, crop top/bottom
-            new_w = cell_w
-            new_h = int(cell_w / img_ar)
-
-        img = img.resize((new_w, new_h), Image.LANCZOS)
-
-        # Crop to cell size (center crop)
-        left = (new_w - cell_w) // 2
-        top = (new_h - cell_h) // 2
-        img = img.crop((left, top, left + cell_w, top + cell_h))
-
-        # Paste onto canvas
         px, py = g["x"], g["y"]
-        canvas.paste(img, (px, py))
-
-        # Panel border
-        draw.rectangle(
-            [g["x"], g["y"], g["x"] + cell_w, g["y"] + cell_h],
-            outline=(30, 30, 30),
-            width=2,
-        )
+        polygon_points = g.get("polygon_points")
+        if polygon_points:
+            local_points = [(point[0] - px, point[1] - py) for point in polygon_points]
+            mask = Image.new("L", (cell_w, cell_h), 0)
+            ImageDraw.Draw(mask).polygon(local_points, fill=255)
+            canvas.paste(img, (px, py), mask)
+            draw.line(
+                [tuple(point) for point in polygon_points] + [tuple(polygon_points[0])],
+                fill=(30, 30, 30),
+                width=2,
+            )
+        else:
+            canvas.paste(img, (px, py))
+            draw.rectangle(
+                [g["x"], g["y"], g["x"] + cell_w, g["y"] + cell_h],
+                outline=(30, 30, 30),
+                width=2,
+            )
 
         # Dialogue
         dialogues = panel.get("dialogue") or []
@@ -445,6 +647,33 @@ def assemble_page(
     canvas = canvas.convert("RGB")
     canvas.save(output_path, "PNG", optimize=True)
     print(f"  {output_path.name} ({len(panels)} panels)")
+    return output_path
+
+
+def write_pdf(page_paths: list[Path], pdf_path: Path) -> None:
+    if not page_paths:
+        return
+    images = [Image.open(path).convert("RGB") for path in page_paths]
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    first, rest = images[0], images[1:]
+    first.save(pdf_path, "PDF", save_all=True, append_images=rest, resolution=300.0)
+    for image in images:
+        image.close()
+    print(f"  {pdf_path.name} ({len(page_paths)} pages)")
+
+
+def write_cbz(page_paths: list[Path], cbz_path: Path) -> None:
+    if not page_paths:
+        return
+    cbz_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(cbz_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for path in page_paths:
+            archive.write(path, arcname=path.name)
+    print(f"  {cbz_path.name} ({len(page_paths)} pages)")
+
+
+def default_export_stem(storyboard_path: Path) -> str:
+    return storyboard_path.stem.replace(".locked", "") or "comic"
 
 
 # ── Main ───────────────────────────────────────────────────────
@@ -455,6 +684,9 @@ def main():
     parser.add_argument("render_dir", type=Path)
     parser.add_argument("output_dir", type=Path)
     parser.add_argument("--page", type=int, default=None, help="Build only a specific page (1-indexed)")
+    parser.add_argument("--pdf", action="store_true", help="Also export assembled pages as a single PDF")
+    parser.add_argument("--cbz", action="store_true", help="Also export assembled pages as a CBZ archive")
+    parser.add_argument("--export-stem", default=None, help="Base filename for PDF/CBZ exports")
     args = parser.parse_args()
 
     storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
@@ -462,15 +694,22 @@ def main():
     total = len(pages)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    page_paths: list[Path] = []
 
     for i, page in enumerate(pages):
         page_num = i + 1
         if args.page is not None and page_num != args.page:
             continue
         out = args.output_dir / f"page_{page_num:02d}.png"
-        assemble_page(page, args.render_dir, out, page_num, total)
+        page_paths.append(assemble_page(page, args.render_dir, out, page_num, total))
 
-    print(f"Done — {total} pages assembled to {args.output_dir}")
+    export_stem = args.export_stem or default_export_stem(args.storyboard)
+    if args.pdf:
+        write_pdf(page_paths, args.output_dir / f"{export_stem}.pdf")
+    if args.cbz:
+        write_cbz(page_paths, args.output_dir / f"{export_stem}.cbz")
+
+    print(f"Done — {len(page_paths)} of {total} pages assembled to {args.output_dir}")
 
 
 if __name__ == "__main__":
