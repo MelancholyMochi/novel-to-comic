@@ -1,0 +1,13 @@
+[project]
+name = "novel-to-comic"
+version = "0.1.0"
+description = "Codex skill helpers for adapting prose into comic production artifacts."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = [
+  "Pillow>=9.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]

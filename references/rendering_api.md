@@ -147,6 +147,8 @@ For simple one-prompt rendering, use the Image API. For conversational or multi-
 
 Good for controllable local or hosted workflows, especially with reference images, ControlNet-like constraints, LoRAs, and consistent style pipelines.
 
+Status: adapter hook. `scripts/render_panels.py --backend comfyui` validates the call path but needs a project-specific workflow mapping before it can submit render jobs.
+
 Expected environment variables:
 
 ```text
@@ -167,6 +169,8 @@ For comic page geometry, `bmad4ever/comfyui_panels` is a useful MIT-licensed ref
 ### Stable Diffusion HTTP Adapter
 
 Use when the user has an Automatic1111-compatible or custom HTTP server.
+
+Status: adapter hook. `scripts/render_panels.py --backend stable_diffusion` needs endpoint-specific payload mapping before it can submit render jobs.
 
 Expected environment variables:
 

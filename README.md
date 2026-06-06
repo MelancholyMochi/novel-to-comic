@@ -45,6 +45,12 @@ Use $novel-to-comic to adapt this scene into a quick comic director draft. Keep 
 
 The helper scripts cover project setup, approval gates, staged artifact archiving, cover package initialization/validation, storyboard validation, locking, rendering, layout, and lean skill export. The production route uses `references/production_workflow.md`.
 
+Requirements: Python 3.9+ and Pillow. Install the helper dependency from this directory with:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
 The storyboard validator now also warns when an abstract force such as illness, death, fate, or memory appears to be literalized with a high-risk visual prop or accent color.
 
 For complex page geometry, the skill can use a cut-tree / polygon layout contract inspired by [`bmad4ever/comfyui_panels`](https://github.com/bmad4ever/comfyui_panels). See `references/comfyui_panels_layout.md`. This is a layout/rendering aid, not the story or shot-planning engine.
@@ -151,6 +157,12 @@ python3 scripts/render_panels.py projects/sample/06_production/render_package/st
 ```
 
 For `multipart_edit`, the renderer first uses each panel's `character_refs`, then falls back to `NOVEL_TO_COMIC_IMAGE_REFS` for global style or base references.
+
+Backend status: `manual`, `openai_images`, and `custom_http` are usable helper paths. `comfyui` and `stable_diffusion` are adapter hooks that require project-specific workflow or endpoint mapping before they can render images.
+
+## License
+
+MIT. See `LICENSE`.
 
 ## Style Presets
 
