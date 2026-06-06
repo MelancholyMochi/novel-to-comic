@@ -1,0 +1,7 @@
+interface:
+  display_name: "Novel To Comic"
+  short_description: "Direct novels into comic storyboards"
+  brand_color: "#E2553D"
+  default_prompt: "Use $novel-to-comic to adapt this chapter into a comic director draft, storyboard, character sheets, and panel prompts."
+policy:
+  allow_implicit_invocation: true

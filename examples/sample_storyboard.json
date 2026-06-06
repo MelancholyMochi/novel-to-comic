@@ -1,0 +1,815 @@
+{
+  "project": {
+    "title": "Sample Scene",
+    "source": "examples/sample_scene.txt",
+    "format": "manga_page",
+    "reading_order": "rtl",
+    "target_audience": "teen horror",
+    "style_brief": "Black-and-white horror manga",
+    "style_bible_id": "horror_manga_bw"
+  },
+  "editorial_plan": {
+    "target_pages": 2,
+    "adaptation_strategy": "Compress unease and backstory into one montage page, then slow down the door approach.",
+    "scene_budgets": [
+      {
+        "scene_id": "scene_001",
+        "source_range": "sample_scene paragraphs 1-2",
+        "dramatic_function": "Establish Wang's unease and the woman's arrival.",
+        "page_budget": 1,
+        "pacing_class": "suspense",
+        "information_density": "medium",
+        "treatment": "montage",
+        "must_keep": [
+          "Wang met the woman three months ago",
+          "the house is unnaturally quiet",
+          "nightmares show painted faces"
+        ],
+        "compress": [
+          "repeated unease"
+        ],
+        "omit": [],
+        "symbolic_or_visual_translation": [
+          "painted face peeling in dream"
+        ],
+        "foreshadowing": [
+          "painted faces appear in nightmare before the real painted skin reveal",
+          "thin lamplight and brush shadow under the door plant the off-page action"
+        ],
+        "dialogue_to_invent": [],
+        "page_turn_candidates": [
+          "light under guest room door"
+        ]
+      }
+    ]
+  },
+  "storytelling_planners": {
+    "shot_type_plans": [
+      {
+        "scene_id": "scene_001",
+        "scene_pressure": "Wang is drawn from private unease toward a forbidden room without yet seeing the source of danger.",
+        "reader_knowledge": "The reader knows only that something is active behind the door.",
+        "character_knowledge": "Wang knows the house is wrong and hears a brush, but he has not seen the spirit.",
+        "shot_ladder": [
+          {
+            "beat_id": "beat_001",
+            "default_shot": "medium shot of Wang waking",
+            "stronger_alternative": "high-angle close-up with dream faces crowding him",
+            "chosen_shot": "close_up high_angle",
+            "reason": "The camera traps Wang under the nightmare instead of merely showing a man awake."
+          },
+          {
+            "beat_id": "beat_002",
+            "default_shot": "medium shot at door",
+            "stronger_alternative": "low restricted insert under the door",
+            "chosen_shot": "insert low_angle restricted",
+            "reason": "The reader sees a clue without seeing the cause."
+          },
+          {
+            "beat_id": "beat_002",
+            "default_shot": "close-up listening face",
+            "stronger_alternative": "profile close-up with the door surface dominating the frame",
+            "chosen_shot": "close_up profile",
+            "reason": "The door becomes the threat; Wang is visually pressed against withheld information."
+          }
+        ],
+        "required_unusual_shots": [
+          "insert",
+          "low_angle",
+          "restricted"
+        ],
+        "shots_to_avoid": [
+          "four repeated fearful face close-ups",
+          "showing the spirit before the page turn"
+        ]
+      }
+    ],
+    "pacing_plans": [
+      {
+        "scene_id": "scene_001",
+        "pacing_class": "suspense",
+        "density": "medium",
+        "panel_budget_reason": "Four panels compress repeated unease but slow down the sound and door clue enough to create a page-turn question.",
+        "beats_to_expand": [
+          "beat_002"
+        ],
+        "beats_to_compress": [
+          "beat_001"
+        ]
+      }
+    ],
+    "believability_plans": [
+      {
+        "scene_id": "scene_001",
+        "detail_strategy": "Keep the corridor and door physically simple so the brush clue, lamplight, and Wang's body language remain believable.",
+        "background_noise_allowed": "low",
+        "perspective_rule": "stable corridor geometry and simple close-up door planes",
+        "light_rule": "one warm light source from inside the guest room, otherwise pre-dawn darkness",
+        "detail_limits": [
+          "no random decorative clutter",
+          "no impossible door or hallway geometry",
+          "no over-detailed dream faces competing with Wang"
+        ]
+      }
+    ],
+    "foreshadow_chains": [
+      {
+        "motif_id": "painted_skin",
+        "payoff": "The unseen brush is painting a human skin after the page turn.",
+        "plants": [
+          {
+            "panel_id": "p001_01",
+            "visible_detail": "torn painted faces in Wang's dream",
+            "seen_by": "both"
+          },
+          {
+            "panel_id": "p001_02",
+            "visible_detail": "brush shadow crosses the light under the door",
+            "seen_by": "reader"
+          },
+          {
+            "panel_id": "p001_04",
+            "visible_detail": "scratch sound comes from behind the closed door",
+            "seen_by": "both"
+          }
+        ]
+      }
+    ],
+    "text_image_plans": [
+      {
+        "panel_id": "p001_01",
+        "relationship": "complement",
+        "reason": "The caption compresses repeated sleepless nights while the image supplies the painted-face motif."
+      },
+      {
+        "panel_id": "p001_02",
+        "relationship": "silent",
+        "reason": "The light and shadow are stronger than narration."
+      },
+      {
+        "panel_id": "p001_03",
+        "relationship": "silent",
+        "reason": "Body movement carries Wang's decision."
+      },
+      {
+        "panel_id": "p001_04",
+        "relationship": "silent",
+        "reason": "The scratch SFX and closed door create the page-turn question without explanation."
+      }
+    ]
+  },
+  "continuity": {
+    "time_period": "late imperial Chinese ghost story",
+    "world_rules": [
+      "The spirit hides its true body behind painted skin."
+    ],
+    "open_threads": [
+      "What is happening in the guest room?"
+    ],
+    "must_preserve": [
+      "Wang is outside the guest room before the reveal."
+    ],
+    "location_state": [
+      {
+        "location_id": "loc_guest_door",
+        "doors": [
+          "guest room door closed"
+        ],
+        "windows": [],
+        "furniture": [],
+        "props": [],
+        "lighting": "thin warm light under the door"
+      }
+    ],
+    "series_bible_refs": [
+      "char_wang.stage_01",
+      "loc_guest_door",
+      "horror_manga_bw"
+    ]
+  },
+  "source_beats": [
+    {
+      "beat_id": "beat_001",
+      "source_text": "Wang had felt uneasy for several nights.",
+      "beat_type": "setup",
+      "dramatic_function": "Establish dread before the supernatural reveal.",
+      "emotional_intensity": 5,
+      "recommended_treatment": "compress",
+      "continuity_changes": [
+        "Wang is sleep-deprived."
+      ]
+    },
+    {
+      "beat_id": "beat_002",
+      "source_text": "He walked to the door and heard the soft scratch of a brush.",
+      "beat_type": "approach",
+      "dramatic_function": "Move Wang toward forbidden knowledge.",
+      "emotional_intensity": 7,
+      "recommended_treatment": "expand",
+      "continuity_changes": [
+        "Wang reaches the guest room door."
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_wang",
+      "name": "Wang",
+      "aliases": [
+        "Wang Sheng"
+      ],
+      "role": "protagonist",
+      "personality": "curious, anxious, morally weak",
+      "growth_stage": {
+        "stage_id": "stage_01",
+        "psychology": "fearful but compelled to look",
+        "visual_behavior": "tight shoulders, lowered voice, cautious hands",
+        "voice": "formal, restrained, hesitant"
+      },
+      "visual_anchors": {
+        "age": "early thirties",
+        "body": "slim scholar build",
+        "face": "long narrow face, tired eyes, thin brows",
+        "hair": "black hair tied in a scholar bun",
+        "costume": "plain muted-blue scholar robe",
+        "palette": "monochrome in final style, robe value slightly darker than skin",
+        "signature_props": []
+      },
+      "state": {
+        "current_emotion": "uneasy",
+        "injuries": [],
+        "temporary_changes": [
+          "sleepless eyes"
+        ],
+        "held_items": [],
+        "position": "outside guest room door"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_guest_door",
+      "name": "Guest room corridor",
+      "visual_anchors": [
+        "dark wooden door",
+        "thin line of lamplight under door",
+        "quiet corridor"
+      ],
+      "mood": "suspenseful",
+      "prompt_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+      "persistent_elements": [
+        "dark wooden guest room door",
+        "thin warm lamplight under the door",
+        "quiet corridor floorboards"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "p001",
+      "purpose": "Compress Wang's unease and bring him to the forbidden door.",
+      "emotional_curve": "unease to dread",
+      "pacing_class": "suspense",
+      "information_density": "medium",
+      "page_turn": {
+        "role": "setup",
+        "withheld_information": "what is making the brush sound",
+        "reader_question": "Who is awake in the guest room before dawn?",
+        "reveal_after_turn": "not shown in this sample"
+      },
+      "layout": "four panels, ending on the closed door",
+      "layout_template": "staggered_masonry",
+      "layout_grid": {
+        "rows": [
+          {
+            "type": "grid",
+            "height_fraction": 0.38,
+            "columns": [
+              0.58,
+              0.42
+            ],
+            "panels": [
+              "p001_01",
+              "p001_02"
+            ]
+          },
+          {
+            "type": "grid",
+            "height_fraction": 0.32,
+            "columns": [
+              1.0
+            ],
+            "panels": [
+              "p001_03"
+            ]
+          },
+          {
+            "type": "grid",
+            "height_fraction": 0.3,
+            "columns": [
+              1.0
+            ],
+            "panels": [
+              "p001_04"
+            ]
+          }
+        ]
+      },
+      "panels": [
+        {
+          "panel_id": "p001_01",
+          "source_beat_ids": [
+            "beat_001"
+          ],
+          "beat_type": "setup",
+          "beat": "Wang wakes from a nightmare.",
+          "panel_purpose": "Turn repeated unease into one readable image.",
+          "adaptation_decision": "symbolic",
+          "source_material_handling": "Compress several nights of fear into one dream image.",
+          "pacing_weight": 3,
+          "pacing_class": "suspense",
+          "information_density": {
+            "primary_read": "Wang wakes under the pressure of recurring painted-face nightmares.",
+            "secondary_details": [
+              "painted-face motif",
+              "pre-dawn darkness"
+            ],
+            "overload_risk": "low"
+          },
+          "believability": {
+            "detail_level": "natural",
+            "meaningful_details": [
+              "torn painted faces as dream motif",
+              "sweat and pre-dawn bedding"
+            ],
+            "background_noise_allowed": "low",
+            "perspective_rule": "simple high-angle bed composition",
+            "light_rule": "single dim pre-dawn ambient light",
+            "detail_limits": [
+              "no random room clutter",
+              "dream faces remain subordinate to Wang's waking fear"
+            ]
+          },
+          "time_effect": "long_pause",
+          "location_id": "loc_guest_door",
+          "characters": [
+            "char_wang"
+          ],
+          "camera": {
+            "shot_size": "close_up",
+            "angle": "high_angle",
+            "viewpoint": "objective"
+          },
+          "shot_plan": {
+            "default_shot": "medium shot of Wang waking",
+            "stronger_alternative": "high-angle close-up with dream imagery pressing over him",
+            "chosen_reason": "The high angle makes the nightmare feel like pressure from above.",
+            "reader_information_control": "The reader sees the motif before learning its literal source."
+          },
+          "composition": "Wang's face in shadow, torn painted faces floating behind him as dream imagery.",
+          "transition_from_previous": "none",
+          "action_bridge": {
+            "start_pose": "Wang asleep",
+            "movement": "eyes open suddenly",
+            "contact_or_change": "dream breaks",
+            "result_pose": "Wang awake and sweating"
+          },
+          "action": "Wang wakes before dawn.",
+          "expression": "fearful confusion",
+          "body_language": "rigid shoulders under blanket",
+          "dialogue": [],
+          "caption": "For several nights, sleep had not kept him safe.",
+          "caption_source": "compressed_bridge",
+          "text_image_relationship": "complement",
+          "foreshadowing": {
+            "role": "plant",
+            "motif_id": "painted_skin",
+            "visible_detail": "torn painted faces float in the nightmare",
+            "seen_by": "both"
+          },
+          "sfx": [],
+          "lettering_space": "top_left",
+          "prompt": "Black-and-white horror manga panel, thin ink line, dense screentone shadows. char_wang, slim scholar with long narrow face, tired eyes, black hair tied in scholar bun, wakes in fear before dawn. Torn painted faces float behind him as dream imagery. High angle close-up, quiet dread, leave clean caption space top left, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "negative_prompt": "full color, glossy 3D render, changed hairstyle, modern clothing, random clutter, meaningless tiny details, inconsistent perspective, visual noise, generated text, watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
+          "continuity_dependencies": [
+            "Wang is sleep-deprived"
+          ],
+          "continuity_changes": [
+            "Wang wakes before dawn"
+          ],
+          "style_anchors": [
+            "horror_manga_bw"
+          ],
+          "director_reason": "The symbolic panel compresses repeated anxiety without spending multiple pages on narration.",
+          "scene_continuity": {
+            "location_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "persistent_elements": [
+              "dark wooden guest room door",
+              "thin warm lamplight under the door",
+              "quiet corridor floorboards"
+            ],
+            "camera_position": "same guest-room corridor continuity, closer or farther from the established door",
+            "spatial_relation": "Wang remains outside the closed guest room door",
+            "must_remain_visible": [
+              "at least one corridor or door anchor",
+              "same warm light direction"
+            ],
+            "may_simplify": [
+              "distant wall texture",
+              "minor room clutter"
+            ]
+          },
+          "panel_director": {
+            "primary_read": "Wang wakes under the pressure of recurring painted-face nightmares.",
+            "camera_choice": "close_up high_angle objective; chosen to serve the page suspense plan",
+            "acting_note": "fearful confusion",
+            "action_causality": "dream breaks",
+            "safe_area_plan": "keep the primary read fully inside the central readable area; do not crop the focal clue or Wang's acting beat",
+            "scene_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "crop_strategy": "edges may crop only darkness, floorboards, wall shadow, or non-story texture",
+            "reference_priority": [
+              "char_wang",
+              "loc_guest_door"
+            ],
+            "render_risks": [
+              "scene dropout",
+              "AI text",
+              "over-detailed dream faces competing with primary read"
+            ]
+          }
+        },
+        {
+          "panel_id": "p001_02",
+          "source_beat_ids": [
+            "beat_002"
+          ],
+          "beat_type": "approach",
+          "beat": "Wang notices light under the door.",
+          "panel_purpose": "Create a visual question for the reader.",
+          "adaptation_decision": "draw",
+          "source_material_handling": "Draw the concrete clue that motivates the approach.",
+          "pacing_weight": 2,
+          "pacing_class": "suspense",
+          "information_density": {
+            "primary_read": "A thin light and brush shadow under the closed door point to hidden activity.",
+            "secondary_details": [
+              "dark floorboards"
+            ],
+            "overload_risk": "low"
+          },
+          "believability": {
+            "detail_level": "clean",
+            "meaningful_details": [
+              "thin lamplight under door",
+              "brush shadow crossing the gap"
+            ],
+            "background_noise_allowed": "low",
+            "perspective_rule": "simple low floor-level insert with straight door geometry",
+            "light_rule": "single warm light source from inside the room",
+            "detail_limits": [
+              "no extra props",
+              "no warped floorboards",
+              "no visible monster"
+            ]
+          },
+          "time_effect": "short_pause",
+          "location_id": "loc_guest_door",
+          "characters": [],
+          "camera": {
+            "shot_size": "insert",
+            "angle": "low_angle",
+            "viewpoint": "restricted"
+          },
+          "shot_plan": {
+            "default_shot": "medium shot of a closed door",
+            "stronger_alternative": "low restricted insert under the door",
+            "chosen_reason": "The insert turns the clue into the whole panel and withholds the room.",
+            "reader_information_control": "The reader knows there is movement inside but cannot identify it."
+          },
+          "composition": "Dark floorboards with a thin blade of warm light below the guest room door.",
+          "transition_from_previous": "aspect_to_aspect",
+          "action_bridge": {
+            "start_pose": "door closed",
+            "movement": "light trembles slightly",
+            "contact_or_change": "brush shadow crosses the gap",
+            "result_pose": "light remains visible"
+          },
+          "action": "A thin light shows under the closed door.",
+          "expression": "",
+          "body_language": "",
+          "dialogue": [],
+          "caption": "",
+          "caption_source": "none",
+          "text_image_relationship": "silent",
+          "foreshadowing": {
+            "role": "plant",
+            "motif_id": "painted_skin",
+            "visible_detail": "brush shadow crosses the light below the door",
+            "seen_by": "reader"
+          },
+          "sfx": [],
+          "lettering_space": "none",
+          "prompt": "Black-and-white horror manga insert panel, dark wooden floorboards, closed guest room door, a thin blade of warm lamplight under the door, a faint moving brush shadow crosses the gap, restricted low angle, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "negative_prompt": "open door, visible monster, full color, random clutter, meaningless tiny details, warped furniture, inconsistent perspective, visual noise, generated text, watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
+          "continuity_dependencies": [
+            "guest room door closed"
+          ],
+          "continuity_changes": [
+            "light under door established"
+          ],
+          "style_anchors": [
+            "horror_manga_bw"
+          ],
+          "director_reason": "The insert gives the reader a clue without revealing its cause.",
+          "panel_director": {
+            "primary_read": "A thin light and brush shadow under the closed door point to hidden activity.",
+            "camera_choice": "insert low_angle restricted; chosen to serve the page suspense plan",
+            "acting_note": "keep the beat quiet and restrained",
+            "action_causality": "brush shadow crosses the gap",
+            "safe_area_plan": "keep the primary read fully inside the central readable area; do not crop the focal clue or Wang's acting beat",
+            "scene_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "crop_strategy": "edges may crop only darkness, floorboards, wall shadow, or non-story texture",
+            "reference_priority": [
+              "loc_guest_door"
+            ],
+            "render_risks": [
+              "scene dropout",
+              "AI text",
+              "over-detailed dream faces competing with primary read"
+            ]
+          }
+        },
+        {
+          "panel_id": "p001_03",
+          "source_beat_ids": [
+            "beat_002"
+          ],
+          "beat_type": "approach",
+          "beat": "Wang steps into the corridor.",
+          "panel_purpose": "Move the character toward danger.",
+          "adaptation_decision": "draw",
+          "source_material_handling": "Externalize curiosity and dread through movement.",
+          "pacing_weight": 2,
+          "pacing_class": "suspense",
+          "information_density": {
+            "primary_read": "Wang chooses to move toward the forbidden door.",
+            "secondary_details": [
+              "thin lamplight remains under the door",
+              "corridor distance"
+            ],
+            "overload_risk": "low"
+          },
+          "believability": {
+            "detail_level": "natural",
+            "meaningful_details": [
+              "closed guest room door",
+              "thin lamplight",
+              "Wang's hand near the wall"
+            ],
+            "background_noise_allowed": "low",
+            "perspective_rule": "readable corridor perspective with stable door placement",
+            "light_rule": "dim corridor with warm light only from under the door",
+            "detail_limits": [
+              "no random decorations",
+              "no extra characters",
+              "no impossible hallway geometry"
+            ]
+          },
+          "time_effect": "short_pause",
+          "location_id": "loc_guest_door",
+          "characters": [
+            "char_wang"
+          ],
+          "camera": {
+            "shot_size": "medium",
+            "angle": "eye_level",
+            "viewpoint": "objective"
+          },
+          "shot_plan": {
+            "default_shot": "medium walking shot",
+            "stronger_alternative": "wide corridor shot with Wang small against the door",
+            "chosen_reason": "A medium shot keeps his body language readable while preserving the door as destination.",
+            "reader_information_control": "The reader tracks his choice but still cannot see inside."
+          },
+          "composition": "Wang in foreground, door at the far side of the corridor.",
+          "transition_from_previous": "subject_to_subject",
+          "action_bridge": {
+            "start_pose": "Wang at bedroom threshold",
+            "movement": "one careful step forward",
+            "contact_or_change": "floorboard creaks",
+            "result_pose": "Wang halfway down corridor"
+          },
+          "action": "Wang walks toward the guest room door.",
+          "expression": "uneasy concentration",
+          "body_language": "one hand close to the wall, shoulders tight",
+          "dialogue": [],
+          "caption": "",
+          "caption_source": "none",
+          "text_image_relationship": "silent",
+          "foreshadowing": {
+            "role": "escalation",
+            "motif_id": "painted_skin",
+            "visible_detail": "the lamplight clue persists as Wang approaches",
+            "seen_by": "both"
+          },
+          "sfx": [
+            "creak"
+          ],
+          "lettering_space": "bottom_right",
+          "prompt": "Black-and-white horror manga panel, char_wang in plain scholar robe walks down a quiet corridor toward a closed guest room door, shoulders tense, one hand near the wall, thin lamplight under the door, eye-level medium shot, dense shadows, leave small SFX space bottom right, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "negative_prompt": "changed costume, extra characters, full color, glossy 3D render, random clutter, meaningless tiny details, impossible objects, inconsistent perspective, visual noise, generated text, watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
+          "continuity_dependencies": [
+            "Wang outside guest room",
+            "door closed",
+            "thin light under door"
+          ],
+          "continuity_changes": [
+            "Wang reaches the corridor"
+          ],
+          "style_anchors": [
+            "horror_manga_bw"
+          ],
+          "director_reason": "This panel connects the clue to Wang's decision, preventing the scene from feeling like disconnected images.",
+          "scene_continuity": {
+            "location_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "persistent_elements": [
+              "dark wooden guest room door",
+              "thin warm lamplight under the door",
+              "quiet corridor floorboards"
+            ],
+            "camera_position": "same guest-room corridor continuity, closer or farther from the established door",
+            "spatial_relation": "Wang remains outside the closed guest room door",
+            "must_remain_visible": [
+              "at least one corridor or door anchor",
+              "same warm light direction"
+            ],
+            "may_simplify": [
+              "distant wall texture",
+              "minor room clutter"
+            ]
+          },
+          "panel_director": {
+            "primary_read": "Wang chooses to move toward the forbidden door.",
+            "camera_choice": "medium eye_level objective; chosen to serve the page suspense plan",
+            "acting_note": "uneasy concentration",
+            "action_causality": "floorboard creaks",
+            "safe_area_plan": "keep the primary read fully inside the central readable area; do not crop the focal clue or Wang's acting beat",
+            "scene_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "crop_strategy": "edges may crop only darkness, floorboards, wall shadow, or non-story texture",
+            "reference_priority": [
+              "char_wang",
+              "loc_guest_door"
+            ],
+            "render_risks": [
+              "scene dropout",
+              "AI text",
+              "over-detailed dream faces competing with primary read"
+            ]
+          }
+        },
+        {
+          "panel_id": "p001_04",
+          "source_beat_ids": [
+            "beat_002"
+          ],
+          "beat_type": "approach",
+          "beat": "He hears the brush.",
+          "panel_purpose": "End the page on a withheld source of sound.",
+          "adaptation_decision": "draw",
+          "source_material_handling": "Make the unseen brush sound the page-turn hook.",
+          "pacing_weight": 4,
+          "pacing_class": "suspense",
+          "information_density": {
+            "primary_read": "Wang freezes at the closed door as the brush sound confirms hidden activity.",
+            "secondary_details": [
+              "door surface dominates the panel",
+              "fingers hover before contact"
+            ],
+            "overload_risk": "low"
+          },
+          "believability": {
+            "detail_level": "clean",
+            "meaningful_details": [
+              "closed wooden door surface",
+              "Wang's hovering fingers",
+              "scratch SFX space"
+            ],
+            "background_noise_allowed": "low",
+            "perspective_rule": "simple profile close-up with flat door plane",
+            "light_rule": "door-side shadow with faint warm spill from the crack",
+            "detail_limits": [
+              "no random door carvings",
+              "no warped hand anatomy",
+              "no visible spirit"
+            ]
+          },
+          "time_effect": "long_pause",
+          "location_id": "loc_guest_door",
+          "characters": [
+            "char_wang"
+          ],
+          "camera": {
+            "shot_size": "close_up",
+            "angle": "profile",
+            "viewpoint": "objective"
+          },
+          "shot_plan": {
+            "default_shot": "fearful face close-up",
+            "stronger_alternative": "profile close-up where the door surface dominates Wang's face",
+            "chosen_reason": "The closed door becomes the visual antagonist and keeps the source of sound withheld.",
+            "reader_information_control": "The reader hears the same clue as Wang but remains outside the room."
+          },
+          "composition": "Wang's ear and hand near the door, the door surface filling most of the panel.",
+          "transition_from_previous": "moment_to_moment",
+          "action_bridge": {
+            "start_pose": "Wang near door",
+            "movement": "leans close",
+            "contact_or_change": "he hears the brush",
+            "result_pose": "frozen at the door"
+          },
+          "action": "Wang leans toward the door and listens.",
+          "expression": "fear sharpening into suspicion",
+          "body_language": "held breath, fingers hovering before touching the door",
+          "dialogue": [],
+          "caption": "",
+          "caption_source": "none",
+          "text_image_relationship": "silent",
+          "foreshadowing": {
+            "role": "payoff",
+            "motif_id": "painted_skin",
+            "visible_detail": "scratch sound behind the closed door pays off the brush shadow",
+            "seen_by": "both"
+          },
+          "sfx": [
+            "scratch"
+          ],
+          "lettering_space": "top_right",
+          "prompt": "Black-and-white horror manga close-up, profile of char_wang listening at a closed wooden door, ear near the surface, fingers hovering before touching, fear sharpening into suspicion, door fills most of the panel, dense screentone shadow, leave SFX space top right, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "negative_prompt": "open door, visible spirit, changed face, random clutter, meaningless tiny details, warped hand anatomy, inconsistent perspective, visual noise, generated text, watermark, full color, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
+          "continuity_dependencies": [
+            "door closed",
+            "Wang outside",
+            "brush sound inside"
+          ],
+          "continuity_changes": [
+            "Wang hears the brush"
+          ],
+          "style_anchors": [
+            "horror_manga_bw"
+          ],
+          "director_reason": "The page ends on sound rather than sight, creating a stronger next-page reveal.",
+          "scene_continuity": {
+            "location_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "persistent_elements": [
+              "dark wooden guest room door",
+              "thin warm lamplight under the door",
+              "quiet corridor floorboards"
+            ],
+            "camera_position": "same guest-room corridor continuity, closer or farther from the established door",
+            "spatial_relation": "Wang remains outside the closed guest room door",
+            "must_remain_visible": [
+              "at least one corridor or door anchor",
+              "same warm light direction"
+            ],
+            "may_simplify": [
+              "distant wall texture",
+              "minor room clutter"
+            ]
+          },
+          "panel_director": {
+            "primary_read": "Wang freezes at the closed door as the brush sound confirms hidden activity.",
+            "camera_choice": "close_up profile objective; chosen to serve the page suspense plan",
+            "acting_note": "fear sharpening into suspicion",
+            "action_causality": "he hears the brush",
+            "safe_area_plan": "keep the primary read fully inside the central readable area; do not crop the focal clue or Wang's acting beat",
+            "scene_anchor": "dark wooden guest room door with a thin line of warm lamplight under it",
+            "crop_strategy": "edges may crop only darkness, floorboards, wall shadow, or non-story texture",
+            "reference_priority": [
+              "char_wang",
+              "loc_guest_door"
+            ],
+            "render_risks": [
+              "scene dropout",
+              "AI text",
+              "over-detailed dream faces competing with primary read"
+            ]
+          }
+        }
+      ],
+      "page_director": {
+        "page_purpose": "Compress Wang's sleepless dread and move him toward the forbidden guest-room door.",
+        "emotional_curve": "private unease -> visual clue -> cautious approach -> unresolved dread at the door",
+        "dominant_page_read": "The closed guest-room door becomes the source of danger before anything is revealed.",
+        "rhythm": "escalating suspense, two small clue/acting beats leading into a held door beat",
+        "layout_intent": "A compact four-panel page that compresses repeated fear, isolates the light-under-door clue, then slows at the closed door.",
+        "reader_eye_path": "Wang's waking fear leads down to the floor-level clue, across his cautious approach, and ends on the door sound.",
+        "page_turn_strategy": "Withhold what is making the brush sound; end on the reader question before the reveal.",
+        "anchor_panel_id": "p001_04",
+        "risk_notes": [
+          "scene could disappear in close-ups",
+          "dream motif could overtake the concrete door clue"
+        ]
+      }
+    }
+  ]
+}

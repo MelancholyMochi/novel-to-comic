@@ -1,0 +1,368 @@
+{
+  "version": "0.1.0",
+  "groups": [
+    {
+      "id": "adaptation_scope",
+      "label": "Adaptation Scope",
+      "description": "How much source text to adapt in one run.",
+      "options": [
+        {
+          "id": "sample_scene",
+          "label": "Sample scene",
+          "description": "Adapt 1 scene to test quality before scaling.",
+          "recommended": true
+        },
+        {
+          "id": "single_chapter",
+          "label": "Single chapter",
+          "description": "Adapt one chapter with continuity updates."
+        },
+        {
+          "id": "chapter_batch",
+          "label": "Chapter batch",
+          "description": "Adapt several chapters using the series bible."
+        },
+        {
+          "id": "full_novel_plan",
+          "label": "Full novel plan",
+          "description": "Create a full adaptation outline without rendering every page."
+        }
+      ],
+      "default": "sample_scene"
+    },
+    {
+      "id": "output_mode",
+      "label": "Output Mode",
+      "description": "Choose how far the pipeline should run.",
+      "options": [
+        {
+          "id": "cover_first",
+          "label": "Cover first",
+          "description": "Create cover brief, concepts, and cover prompts before interior adaptation.",
+          "recommended": true
+        },
+        {
+          "id": "director_only",
+          "label": "Director draft only",
+          "description": "Produce analysis, editorial plan, and director draft.",
+          "recommended": false
+        },
+        {
+          "id": "storyboard_prompts",
+          "label": "Storyboard + prompts",
+          "description": "Produce storyboard JSON and panel prompts."
+        },
+        {
+          "id": "render_key_panels",
+          "label": "Render key panels",
+          "description": "Render only style tests, character references, and major panels."
+        },
+        {
+          "id": "render_all_panels",
+          "label": "Render all panels",
+          "description": "Render every approved storyboard panel."
+        },
+        {
+          "id": "layout_export",
+          "label": "Layout + export",
+          "description": "Render, layout, and export final comic pages."
+        }
+      ],
+      "default": "director_only"
+    },
+    {
+      "id": "format",
+      "label": "Comic Format",
+      "description": "The target reading experience.",
+      "options": [
+        {
+          "id": "manga_page",
+          "label": "Manga page",
+          "description": "Paged black-and-white or color manga layout."
+        },
+        {
+          "id": "western_comic",
+          "label": "Western comic page",
+          "description": "Left-to-right page layout with comic issue pacing."
+        },
+        {
+          "id": "webtoon",
+          "label": "Vertical webtoon",
+          "description": "Mobile-first vertical scroll with reveal gaps."
+        },
+        {
+          "id": "storyboard_only",
+          "label": "Storyboard only",
+          "description": "No final comic page layout."
+        }
+      ],
+      "default": "manga_page"
+    },
+    {
+      "id": "style_preset",
+      "label": "Style Preset",
+      "description": "Visual style bible starting point.",
+      "options_from": "assets/style_presets.json",
+      "default": "horror_manga_bw"
+    },
+    {
+      "id": "pacing_density",
+      "label": "Pacing Density",
+      "description": "Controls compression and panel expansion.",
+      "options": [
+        {
+          "id": "compressed",
+          "label": "Compressed",
+          "description": "Fewer pages; more montage and captions."
+        },
+        {
+          "id": "balanced",
+          "label": "Balanced",
+          "description": "Default balance of story speed and emotional beats.",
+          "recommended": true
+        },
+        {
+          "id": "cinematic_slow",
+          "label": "Cinematic slow",
+          "description": "More panels for silence, reactions, dread, and atmosphere."
+        }
+      ],
+      "default": "balanced"
+    },
+    {
+      "id": "page_turn_intensity",
+      "label": "Page-Turn Intensity",
+      "description": "How aggressively to design reveals and hooks around page turns.",
+      "options": [
+        {
+          "id": "subtle",
+          "label": "Subtle",
+          "description": "Use page turns only for major reveals."
+        },
+        {
+          "id": "standard",
+          "label": "Standard",
+          "description": "Use page turns for reveals, scares, reversals, and chapter hooks.",
+          "recommended": true
+        },
+        {
+          "id": "cliffhanger_heavy",
+          "label": "Cliffhanger heavy",
+          "description": "Maximize suspense and end-page questions."
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "id": "shot_variety",
+      "label": "Shot Variety",
+      "description": "How aggressively to plan camera variety and non-default angles.",
+      "options": [
+        {
+          "id": "natural",
+          "label": "Natural",
+          "description": "Use unusual shots only when clearly motivated."
+        },
+        {
+          "id": "cinematic",
+          "label": "Cinematic",
+          "description": "Require a planned mix of shot sizes, POV, inserts, and angles.",
+          "recommended": true
+        },
+        {
+          "id": "expressionist",
+          "label": "Expressionist",
+          "description": "Lean into dutch angles, distortion, extreme scale, and subjective POV for high emotion."
+        }
+      ],
+      "default": "cinematic"
+    },
+    {
+      "id": "foreshadowing_intensity",
+      "label": "Foreshadowing",
+      "description": "How much visual setup to plant before payoffs.",
+      "options": [
+        {
+          "id": "minimal",
+          "label": "Minimal",
+          "description": "Plant clues only for major reveals."
+        },
+        {
+          "id": "standard",
+          "label": "Standard",
+          "description": "Use recurring object, sound, environment, and composition clues for important payoffs.",
+          "recommended": true
+        },
+        {
+          "id": "dense",
+          "label": "Dense",
+          "description": "Build visible plant/payoff chains across pages and scenes."
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "id": "detail_discipline",
+      "label": "Detail Balance",
+      "description": "Controls the balance between readable composition and visual richness.",
+      "options": [
+        {
+          "id": "rich_controlled",
+          "label": "Rich controlled",
+          "description": "Allow lush, atmospheric, or commercial detail while keeping a clear focal hierarchy. Best for covers, splash pages, and key scenes."
+        },
+        {
+          "id": "natural",
+          "label": "Natural",
+          "description": "Default balance: enough texture and setting detail to feel alive, with clear composition and believable props.",
+          "recommended": true
+        },
+        {
+          "id": "clean",
+          "label": "Clean",
+          "description": "Simplify props and backgrounds for dialogue, small panels, mobile readability, or fast drafts."
+        }
+      ],
+      "default": "natural"
+    },
+    {
+      "id": "dialogue_policy",
+      "label": "Dialogue Policy",
+      "description": "How much new dialogue the adapter may write.",
+      "options": [
+        {
+          "id": "source_only",
+          "label": "Source only",
+          "description": "Use only quoted or directly implied source dialogue."
+        },
+        {
+          "id": "faithful_subtext",
+          "label": "Faithful subtext",
+          "description": "Invent short dialogue only when supported by source subtext.",
+          "recommended": true
+        },
+        {
+          "id": "dramatic_rewrite",
+          "label": "Dramatic rewrite",
+          "description": "Rewrite scenes more freely while preserving plot facts and theme."
+        }
+      ],
+      "default": "faithful_subtext"
+    },
+    {
+      "id": "continuity_strictness",
+      "label": "Continuity Strictness",
+      "description": "How strict character, scene, action, and style checks should be.",
+      "options": [
+        {
+          "id": "draft",
+          "label": "Draft",
+          "description": "Loose continuity for fast ideation."
+        },
+        {
+          "id": "production",
+          "label": "Production",
+          "description": "Strict enough for reviewable comic pages.",
+          "recommended": true
+        },
+        {
+          "id": "series_bible_locked",
+          "label": "Bible locked",
+          "description": "Every recurring character, prop, location, outfit, and style anchor must match the bible."
+        }
+      ],
+      "default": "production"
+    },
+    {
+      "id": "render_backend",
+      "label": "Render Backend",
+      "description": "Image generation backend.",
+      "options": [
+        {
+          "id": "manual",
+          "label": "Manual",
+          "description": "Write render jobs only; do not call an API.",
+          "recommended": true
+        },
+        {
+          "id": "custom_http",
+          "label": "Custom HTTP",
+          "description": "Call a user-hosted image model endpoint."
+        },
+        {
+          "id": "openai_images",
+          "label": "OpenAI Images",
+          "description": "Call OpenAI image generation when configured."
+        },
+        {
+          "id": "comfyui",
+          "label": "ComfyUI",
+          "description": "Use a ComfyUI workflow adapter."
+        },
+        {
+          "id": "stable_diffusion",
+          "label": "Stable Diffusion",
+          "description": "Use an SD HTTP adapter."
+        }
+      ],
+      "default": "manual"
+    },
+    {
+      "id": "review_depth",
+      "label": "Review Depth",
+      "description": "How much critique to run before rendering.",
+      "options": [
+        {
+          "id": "quick",
+          "label": "Quick",
+          "description": "Check only missing fields and obvious story problems."
+        },
+        {
+          "id": "standard",
+          "label": "Standard",
+          "description": "Check pacing, camera, dialogue, continuity, and prompts.",
+          "recommended": true
+        },
+        {
+          "id": "editorial_room",
+          "label": "Editorial room",
+          "description": "Run strict story, commercial, style, action, and longform review."
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "id": "export_target",
+      "label": "Export Target",
+      "description": "Final artifact target.",
+      "options": [
+        {
+          "id": "json_only",
+          "label": "JSON only",
+          "description": "Machine-readable production files."
+        },
+        {
+          "id": "prompt_sheet",
+          "label": "Prompt sheet",
+          "description": "Markdown prompts for external tools."
+        },
+        {
+          "id": "page_png",
+          "label": "Page PNG",
+          "description": "Rendered page images."
+        },
+        {
+          "id": "pdf",
+          "label": "PDF",
+          "description": "Printable or shareable PDF."
+        },
+        {
+          "id": "cbz",
+          "label": "CBZ",
+          "description": "Comic archive reader format."
+        }
+      ],
+      "default": "json_only"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Local workspace outputs and run data. Keep the distributable skill lean.
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+.git/
+.gitignore
+.skillignore
+README.md
+
+# Personal/project production outputs.
+projects/
+webapp/
+renders/
+render_jobs.json
+render_results.json
+series_bible.json
+storyboard.local.json
