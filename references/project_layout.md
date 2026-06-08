@@ -19,7 +19,7 @@ Do not place the main production artifacts directly in the root for new projects
 - `03_anchors/`: `anchor_bible.json`, `anchor_prompts.md`, prop/location/motif refs, `anchor_approval.json`
 - `04_page_plan/`: `analysis.json`, `editorial_plan.json`, `adaptation_notes.md`, `director_draft.md`, `page_plan.json`, `layout_samples.json`, `page_plan_approval.json`
 - `05_storyboard/`: `storyboard.json`, `review.md`, `prompts.md`, `storyboard_prompt_approval.json`
-- `06_production/`: `render_package/storyboard.locked.json`, `storyboard_approval.json`, `render_manifest.json`, approved `prompts.md`
+- `06_production/`: `render_package/storyboard.locked.json`, `render_package/storyboard_approval.json`, `render_package/render_manifest.json`, `render_package/prompts.md`
 - `07_renders/`: panel render folders, `render_jobs.json`, `render_results.json`, `missing_panels.json`, `render_qa.json`, `render_qa_approval.json`
 - `08_pages/`: assembled page PNGs, PDF, CBZ, contact sheets, ballooned pages, `page_approval.json`
 - `09_cover/`: optional cover brief, concepts, prompts, review, and cover renders

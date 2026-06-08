@@ -160,7 +160,7 @@ Character reference sheet for {character_id}: {name}.
 {age, body type, face, hair, costume, palette, signature props}.
 Full-body neutral standing pose, front view, eye-level orthographic camera, plain light gray background.
 Feet aligned to the same baseline, head top aligned to the same guide, body fills about 82 percent of the canvas.
-{style_preset prompt_anchor}. 
+Style contract: {approved style_contract medium, line, shading, palette, composition}.
 Clean consistent line art, full body visible, no cropping, no text.
 ```
 
@@ -170,7 +170,8 @@ For the three-quarter view:
 Character reference: {name}, three-quarter full-body identity view.
 Same visual anchors as front view reference: {hair, face, costume details}.
 Neutral standing pose, same canvas, same feet baseline, same head-top guide, same body scale, same lighting, same plain background.
-Neutral expression unless the character sheet requires a fixed default expression. {style_preset prompt_anchor}.
+Neutral expression unless the character sheet requires a fixed default expression.
+Style contract: {approved style_contract medium, line, shading, palette, composition}.
 No dramatic pose, no low angle, no wide-angle distortion, no cropping, no text.
 ```
 
@@ -422,15 +423,15 @@ Ask these questions before image generation:
 
 ### Stage 7b: Character Description Scan [HARD GATE — MANDATORY]
 
-Before rendering, scan EVERY panel prompt for character physical descriptions. This is a 30-second check that prevents hours of re-rendering.
+Before rendering, scan EVERY panel `content_prompt` or renderer-composed final prompt for character physical descriptions. This is a 30-second check that prevents hours of re-rendering.
 
-**Rule:** Every character in a panel must have explicit physical anchors in the prompt — hair, build, face, clothing. The prompt, negative prompt, AND character reference images must all agree. See `references/character_consistency.md` for the full mandatory ruleset.
+**Rule:** Every character in a panel must have explicit physical anchors in the content/final prompt — hair, build, face, clothing. The content/final prompt, identity negative prompt, AND character reference images must all agree. Style terms must come from the approved `style_contract`, `style_anchors`, or rare panel-local `style_prompt`, not from character anchors. See `references/character_consistency.md` for the full mandatory ruleset.
 
 **Scan script pattern:**
 
 ```python
 for panel in panels:
-    prompt = panel["prompt"]
+    prompt = panel.get("content_prompt") or panel.get("prompt", "")
     chars = panel.get("characters", [])
     for char_id in chars:
         if char_id == "char_narrator":
@@ -442,7 +443,7 @@ for panel in panels:
 
 **Why:** In the Dagon project (June 2026), 45/47 narrator panels had no hair description in the prompt. The AI randomized hair length across panels (short → long → short), making the character unrecognizable. Character reference images were passed to the API but were NOT sufficient alone.
 
-**Fix pattern:** Inject the character's `prompt_anchor` from `characters.json` into every panel prompt, and `negative_anchor` into every negative prompt. Never assume the model will infer physical traits from context or reference images.
+**Fix pattern:** Carry the character's `prompt_anchor` from `characters.json` into the panel `content_prompt`, or add it while composing the final render prompt, for every panel where that character appears. Carry `negative_anchor` into the panel `negative_prompt` or final negative prompt. These anchors are only for identity and continuity; medium, line, shading, palette, and rendering style come from `style_contract`/`style_anchors`. Never assume the model will infer physical traits from context or reference images.
 
 ## Stage 8: Pre-Render Layout Preview [USER REVIEW GATE]
 
@@ -472,7 +473,7 @@ After script, pacing, layout, character references, and prompt review are approv
 
 ```bash
 python3 scripts/validate_storyboard.py projects/sample/storyboard.json
-python3 scripts/lock_storyboard.py projects/sample --approved-by feifan
+python3 scripts/lock_storyboard.py projects/sample --approved-by reviewer
 ```
 
 Use `project/storyboard.json` for draft edits and `project/render_package/storyboard.locked.json` for real image generation. If any panel text, prompt, camera, layout, or character reference changes after approval, run the lock step again before calling a real backend.

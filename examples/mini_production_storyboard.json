@@ -1,0 +1,351 @@
+{
+  "project": {
+    "title": "Mini Production Example",
+    "source": "embedded public-domain-style micro scene",
+    "format": "manga_page",
+    "reading_order": "rtl",
+    "target_audience": "teen mystery",
+    "style_bible_id": "horror_manga_bw"
+  },
+  "source_beats": [
+    {
+      "beat_id": "beat_001",
+      "source_text": "A scholar hears a brush behind the locked door.",
+      "beat_type": "approach",
+      "dramatic_function": "Move the reader toward the forbidden room.",
+      "emotional_intensity": 6,
+      "recommended_treatment": "expand",
+      "continuity_changes": ["the corridor is established", "the door remains locked"]
+    },
+    {
+      "beat_id": "beat_002",
+      "source_text": "The lamplight under the door trembles.",
+      "beat_type": "clue",
+      "dramatic_function": "Plant the hidden action before the reveal.",
+      "emotional_intensity": 7,
+      "recommended_treatment": "insert",
+      "continuity_changes": ["moving brush shadow appears under the door"]
+    }
+  ],
+  "storytelling_planners": {
+    "shot_type_plans": [
+      {
+        "scene_id": "scene_001",
+        "scene_pressure": "The reader and character both know something is happening behind the door, but not what.",
+        "reader_knowledge": "Only the brush sound and lamplight are visible.",
+        "character_knowledge": "The scholar hears the brush and suspects danger.",
+        "shot_ladder": [
+          {
+            "beat_id": "beat_001",
+            "default_shot": "medium corridor shot",
+            "stronger_alternative": "restricted medium shot with the door dominating the frame",
+            "chosen_shot": "medium restricted",
+            "reason": "The door should feel more important than the character."
+          },
+          {
+            "beat_id": "beat_002",
+            "default_shot": "door insert",
+            "stronger_alternative": "floor-level insert under the door",
+            "chosen_shot": "insert low_angle restricted",
+            "reason": "The clue reads without revealing the room."
+          }
+        ],
+        "required_unusual_shots": ["insert", "low_angle", "restricted"],
+        "shots_to_avoid": ["showing the figure inside the room"]
+      }
+    ],
+    "foreshadow_chains": [
+      {
+        "motif_id": "motif_brush_shadow",
+        "payoff": "The hidden brush will be revealed later.",
+        "plants": [
+          {
+            "panel_id": "p001_02",
+            "visible_detail": "moving brush shadow under the locked door",
+            "seen_by": "both"
+          }
+        ]
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "char_scholar",
+      "name": "Scholar",
+      "visual_anchors": {
+        "face": "long narrow face, tired eyes",
+        "hair": "black hair tied in a scholar bun",
+        "body": "slim build",
+        "costume": "plain pale scholar robe"
+      },
+      "prompt_anchor": "slim scholar with long narrow face, tired eyes, black hair tied in scholar bun, plain pale robe",
+      "negative_anchor": "short modern haircut, muscular build, modern clothing, beard",
+      "ref_images": [
+        {
+          "path": "02_characters/render_refs/char_scholar_front.png",
+          "approved": true,
+          "purpose": "identity",
+          "view": "front",
+          "frame": {
+            "canvas": "832x1248",
+            "crop": "full_body",
+            "camera": "eye_level_orthographic",
+            "pose": "neutral_standing",
+            "background": "plain_light_gray",
+            "lighting": "soft_even_front_light",
+            "feet_baseline": 0.92,
+            "head_top": 0.1,
+            "body_height_ratio": 0.82
+          }
+        },
+        {
+          "path": "02_characters/render_refs/char_scholar_three_quarter.png",
+          "approved": true,
+          "purpose": "identity",
+          "view": "three_quarter",
+          "frame": {
+            "canvas": "832x1248",
+            "crop": "full_body",
+            "camera": "eye_level_orthographic",
+            "pose": "neutral_standing",
+            "background": "plain_light_gray",
+            "lighting": "soft_even_front_light",
+            "feet_baseline": 0.92,
+            "head_top": 0.1,
+            "body_height_ratio": 0.82
+          }
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "motif_brush_shadow",
+      "name": "Brush Shadow",
+      "core": true,
+      "description": "thin moving brush shadow crossing the lamplight under a door",
+      "scale_anchor": "thin as a writing brush, smaller than the width of a hand",
+      "negative_anchor": "oversized, weapon, monster hand, thick branch",
+      "ref_images": [
+        {
+          "path": "03_anchors/render_refs/motif_brush_shadow.png",
+          "approved": true,
+          "purpose": "core_prop"
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_locked_door",
+      "name": "Locked Guest Room Door",
+      "prompt_anchor": "dark wooden locked guest room door with a thin warm lamplight line under it",
+      "visual_anchors": ["dark wooden corridor", "thin warm light under the door", "plain floorboards"],
+      "ref_images": [
+        {
+          "path": "03_anchors/render_refs/loc_locked_door.png",
+          "approved": true,
+          "purpose": "location"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "p001",
+      "purpose": "Build a small complete production-ready suspense beat.",
+      "pacing_class": "suspense",
+      "information_density": "clean",
+      "page_director": {
+        "page_purpose": "Move from approach to clue without revealing the room.",
+        "emotional_curve": "unease to sharper suspicion",
+        "dominant_page_read": "the locked door is hiding active movement",
+        "rhythm": "medium panel then insert panel",
+        "layout_intent": "two stacked panels, second panel smaller and tighter",
+        "reader_eye_path": "character silhouette to door gap",
+        "page_turn_strategy": "end on the moving brush shadow",
+        "anchor_panel_id": "p001_02"
+      },
+      "layout_grid": {
+        "reading_order": ["p001_01", "p001_02"],
+        "rows": [
+          {"height_fraction": 0.62, "panels": ["p001_01"]},
+          {"height_fraction": 0.38, "panels": ["p001_02"]}
+        ]
+      },
+      "panels": [
+        {
+          "panel_id": "p001_01",
+          "source_beat_ids": ["beat_001"],
+          "beat_type": "approach",
+          "beat": "The scholar approaches the locked door.",
+          "panel_purpose": "Establish character, door, and spatial relation.",
+          "adaptation_decision": "expand",
+          "pacing_weight": 3,
+          "time_effect": "slow_pause",
+          "location_id": "loc_locked_door",
+          "characters": ["char_scholar"],
+          "camera": {
+            "shot_size": "medium",
+            "angle": "eye_level",
+            "viewpoint": "restricted"
+          },
+          "composition": "Scholar left foreground, locked door right background, thin lamplight under the door as the focal clue.",
+          "information_density": {
+            "primary_read": "scholar stops before the locked door",
+            "secondary_details": ["thin lamplight under the door"],
+            "overload_risk": "low"
+          },
+          "transition_from_previous": "none",
+          "action": "The scholar stops one step from the locked door.",
+          "expression": "tense suspicion",
+          "body_language": "shoulders tight, one hand half raised",
+          "dialogue": [],
+          "caption": "",
+          "text_image_relationship": "silent",
+          "foreshadowing": {
+            "role": "plant",
+            "motif_id": "motif_brush_shadow",
+            "visible_detail": "thin lamplight under door",
+            "seen_by": "both"
+          },
+          "sfx": [],
+          "lettering_space": "top_left",
+          "content_prompt": "slim scholar with long narrow face, tired eyes, black hair tied in scholar bun, plain pale robe, stops one step from a dark wooden locked guest room door with a thin warm lamplight line under it. Eye-level restricted medium shot, tense suspicion, shoulders tight, one hand half raised, clean negative space top left, no text. Scene continuity: dark wooden locked guest room door with a thin warm lamplight line under it.",
+          "style_prompt": "",
+          "prompt": "",
+          "negative_prompt": "short modern haircut, muscular build, modern clothing, beard, open door, visible figure inside room, random clutter, impossible corridor geometry, generated text, watermark, no watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs",
+          "character_refs": [
+            {
+              "character_id": "char_scholar",
+              "reference_image": "02_characters/render_refs/char_scholar_front.png",
+              "purpose": "identity",
+              "priority": 5
+            }
+          ],
+          "prop_refs": [
+            {
+              "prop_id": "motif_brush_shadow",
+              "reference_image": "03_anchors/render_refs/motif_brush_shadow.png",
+              "purpose": "core_prop",
+              "priority": 3
+            }
+          ],
+          "location_refs": [
+            {
+              "location_id": "loc_locked_door",
+              "reference_image": "03_anchors/render_refs/loc_locked_door.png",
+              "purpose": "location",
+              "priority": 4
+            }
+          ],
+          "continuity_dependencies": ["scholar outside locked door", "door remains closed"],
+          "continuity_changes": ["scholar stops and listens"],
+          "style_anchors": ["horror_manga_bw"],
+          "scene_continuity": {
+            "location_anchor": "dark wooden locked guest room door with a thin warm lamplight line under it",
+            "persistent_elements": ["dark wooden locked guest room door", "thin warm lamplight line under it"],
+            "camera_position": "corridor outside the door",
+            "spatial_relation": "scholar outside, hidden action inside",
+            "must_remain_visible": ["door", "thin lamplight"],
+            "may_simplify": ["distant wall texture"]
+          },
+          "panel_director": {
+            "primary_read": "The scholar has reached a suspicious locked door.",
+            "camera_choice": "eye-level restricted medium shot keeps the reader outside with him",
+            "acting_note": "tense suspicion, hand half raised",
+            "action_causality": "he heard a sound and stops before touching the door",
+            "safe_area_plan": "keep scholar face, raised hand, and door gap fully inside safe area",
+            "scene_anchor": "dark wooden locked guest room door with a thin warm lamplight line under it",
+            "crop_strategy": "door edges may crop, not the face, hand, or light gap",
+            "reference_priority": "character identity ref first, location ref second",
+            "render_risks": ["door opens too early", "extra figure appears behind door"]
+          },
+          "director_reason": "The first panel establishes the locked threshold before the clue insert."
+        },
+        {
+          "panel_id": "p001_02",
+          "source_beat_ids": ["beat_002"],
+          "beat_type": "clue",
+          "beat": "The brush shadow crosses the lamplight.",
+          "panel_purpose": "Show the hidden action as a concrete clue.",
+          "adaptation_decision": "insert",
+          "pacing_weight": 4,
+          "time_effect": "held_insert",
+          "location_id": "loc_locked_door",
+          "characters": [],
+          "camera": {
+            "shot_size": "insert",
+            "angle": "low_angle",
+            "viewpoint": "restricted"
+          },
+          "composition": "Floor-level view of the door gap; the thin brush shadow crosses the warm light.",
+          "information_density": {
+            "primary_read": "thin brush shadow crosses the lamplight under the locked door",
+            "secondary_details": ["plain floorboards", "closed door edge"],
+            "overload_risk": "low"
+          },
+          "transition_from_previous": "aspect_to_aspect",
+          "action": "A thin brush shadow passes across the light under the locked door.",
+          "expression": "",
+          "body_language": "",
+          "dialogue": [],
+          "caption": "",
+          "text_image_relationship": "silent",
+          "foreshadowing": {
+            "role": "plant",
+            "motif_id": "motif_brush_shadow",
+            "visible_detail": "thin brush shadow crosses the lamplight",
+            "seen_by": "both"
+          },
+          "sfx": ["scratch"],
+          "lettering_space": "top_right",
+          "content_prompt": "Floor-level restricted insert of a dark wooden locked guest room door with a thin warm lamplight line under it. A thin moving brush shadow, smaller than the width of a hand, crosses the light under the door. Keep the door closed, no visible figure inside the room, leave small SFX space top right, no text.",
+          "style_prompt": "",
+          "prompt": "",
+          "negative_prompt": "open door, visible figure, monster hand, oversized brush shadow, thick branch, weapon, random clutter, generated text, watermark, no watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs",
+          "props": ["motif_brush_shadow"],
+          "prop_refs": [
+            {
+              "prop_id": "motif_brush_shadow",
+              "reference_image": "03_anchors/render_refs/motif_brush_shadow.png",
+              "purpose": "core_prop",
+              "priority": 5
+            }
+          ],
+          "location_refs": [
+            {
+              "location_id": "loc_locked_door",
+              "reference_image": "03_anchors/render_refs/loc_locked_door.png",
+              "purpose": "location",
+              "priority": 4
+            }
+          ],
+          "continuity_dependencies": ["door remains closed", "lamplight under door"],
+          "continuity_changes": ["brush shadow reveals hidden motion"],
+          "style_anchors": ["horror_manga_bw"],
+          "scene_continuity": {
+            "location_anchor": "dark wooden locked guest room door with a thin warm lamplight line under it",
+            "persistent_elements": ["dark wooden locked guest room door", "thin warm lamplight line under it"],
+            "camera_position": "floor-level outside the door",
+            "spatial_relation": "viewer outside, action implied inside",
+            "must_remain_visible": ["door gap", "thin lamplight", "brush shadow"],
+            "may_simplify": ["floorboard grain"]
+          },
+          "panel_director": {
+            "primary_read": "A moving brush shadow proves something is active behind the locked door.",
+            "camera_choice": "low-angle restricted insert hides the room while clarifying the clue",
+            "acting_note": "no visible character; suspense comes from object motion",
+            "action_causality": "the brush movement creates the shadow under the door",
+            "safe_area_plan": "keep door gap, light line, and brush shadow fully inside safe area",
+            "scene_anchor": "dark wooden locked guest room door with a thin warm lamplight line under it",
+            "crop_strategy": "floorboards may crop; the light gap and shadow must not crop",
+            "reference_priority": "core prop ref first, location ref second",
+            "render_risks": ["shadow becomes a monster hand", "door opens", "fake text appears"]
+          },
+          "director_reason": "The insert gives the page a concrete production-ready clue without revealing the hidden figure."
+        }
+      ]
+    }
+  ]
+}

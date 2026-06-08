@@ -389,7 +389,9 @@
           },
           "sfx": [],
           "lettering_space": "top_left",
-          "prompt": "Black-and-white horror manga panel, thin ink line, dense screentone shadows. char_wang, slim scholar with long narrow face, tired eyes, black hair tied in scholar bun, wakes in fear before dawn. Torn painted faces float behind him as dream imagery. High angle close-up, quiet dread, leave clean caption space top left, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "content_prompt": "char_wang, slim scholar with long narrow face, tired eyes, black hair tied in scholar bun, wakes in fear before dawn. Torn painted faces float behind him as dream imagery. High angle close-up, quiet dread, leave clean caption space top left, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "full color, glossy 3D render, changed hairstyle, modern clothing, random clutter, meaningless tiny details, inconsistent perspective, visual noise, generated text, watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
           "continuity_dependencies": [
             "Wang is sleep-deprived"
@@ -509,7 +511,9 @@
           },
           "sfx": [],
           "lettering_space": "none",
-          "prompt": "Black-and-white horror manga insert panel, dark wooden floorboards, closed guest room door, a thin blade of warm lamplight under the door, a faint moving brush shadow crosses the gap, restricted low angle, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "content_prompt": "Dark wooden floorboards, closed guest room door, a thin blade of warm lamplight under the door, a faint moving brush shadow crosses the gap, restricted low angle, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "open door, visible monster, full color, random clutter, meaningless tiny details, warped furniture, inconsistent perspective, visual noise, generated text, watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
           "continuity_dependencies": [
             "guest room door closed"
@@ -616,7 +620,9 @@
             "creak"
           ],
           "lettering_space": "bottom_right",
-          "prompt": "Black-and-white horror manga panel, char_wang in plain scholar robe walks down a quiet corridor toward a closed guest room door, shoulders tense, one hand near the wall, thin lamplight under the door, eye-level medium shot, dense shadows, leave small SFX space bottom right, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "content_prompt": "char_wang in plain scholar robe walks down a quiet corridor toward a closed guest room door, shoulders tense, one hand near the wall, thin lamplight under the door, eye-level medium shot, leave small SFX space bottom right, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "changed costume, extra characters, full color, glossy 3D render, random clutter, meaningless tiny details, impossible objects, inconsistent perspective, visual noise, generated text, watermark, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
           "continuity_dependencies": [
             "Wang outside guest room",
@@ -744,7 +750,9 @@
             "scratch"
           ],
           "lettering_space": "top_right",
-          "prompt": "Black-and-white horror manga close-up, profile of char_wang listening at a closed wooden door, ear near the surface, fingers hovering before touching, fear sharpening into suspicion, door fills most of the panel, dense screentone shadow, leave SFX space top right, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "content_prompt": "Profile of char_wang listening at a closed wooden door, ear near the surface, fingers hovering before touching, fear sharpening into suspicion, door fills most of the panel, leave SFX space top right, no text. Scene continuity: dark wooden guest room door with a thin line of warm lamplight under it remains the location anchor.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "open door, visible spirit, changed face, random clutter, meaningless tiny details, warped hand anatomy, inconsistent perspective, visual noise, generated text, watermark, full color, no text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark",
           "continuity_dependencies": [
             "door closed",

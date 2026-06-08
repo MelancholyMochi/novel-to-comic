@@ -20,8 +20,8 @@ The gate files are created with `scripts/approval_gates.py init project_dir`. Ap
 
 ```bash
 python3 scripts/approval_gates.py status projects/sample
-python3 scripts/approval_gates.py approve projects/sample style_sample --approved-by feifan --confirm-dod
-python3 scripts/approval_gates.py reopen projects/sample style_sample --reopened-by feifan --reason "style drift in samples"
+python3 scripts/approval_gates.py approve projects/sample style_sample --approved-by reviewer --confirm-dod
+python3 scripts/approval_gates.py reopen projects/sample style_sample --reopened-by reviewer --reason "style drift in samples"
 ```
 
 ## 1. Project Brief
@@ -48,22 +48,19 @@ Good sample set:
 - action or emotion: motion clarity and body language
 - atmosphere or motif: mood, value design, symbolic restraint
 
-Advanced method: convert style into reusable tokens instead of vague taste words.
+Convert style into a reusable structured contract instead of a keyword string.
 
 ```json
 {
-  "approved_style_tokens": [
-    "bold black ink silhouettes",
-    "dry brush shadow edges",
-    "limited gray wash",
-    "clear manga gutter readability"
-  ],
-  "negative_style_tokens": [
-    "photorealistic skin",
-    "smooth airbrushed shading",
-    "glossy 3D render",
-    "generated text"
-  ]
+  "style_contract": {
+    "medium": "black-and-white horror manga page",
+    "line": "thin hand-drawn ink with dry-brush edges",
+    "shading": "dense screentone and crushed blacks",
+    "palette": "monochrome high contrast",
+    "composition": "restricted viewpoints, inserts, close-ups, page-turn reveals",
+    "texture": "paper grain and visible crosshatching",
+    "negative_style": "photorealistic skin, smooth airbrushed shading, glossy 3D render, generated text"
+  }
 }
 ```
 
@@ -71,7 +68,7 @@ Do not approve style until the samples show both attractive art and production s
 
 ## 3. Character Design
 
-Use approved style tokens to write `02_characters/character_prompts.md` and `02_characters/characters.json`.
+Use the approved style contract to write `02_characters/character_prompts.md` and `02_characters/characters.json`.
 
 Each recurring character needs:
 
@@ -130,9 +127,10 @@ Each panel should carry:
 - action causality
 - camera and crop strategy
 - dialogue/caption intent
-- style tokens
+- style anchors, separate from story content
 - character refs
 - prop/location/scene anchor refs
+- `content_prompt` for story/camera/continuity only
 - negative prompt guardrails
 
 Do not create new character designs, props, or scenes in the panel prompt unless the relevant gate is reopened.
@@ -141,6 +139,15 @@ Do not create new character designs, props, or scenes in the panel prompt unless
 
 Render 2-3 calibration/key panels before full batch rendering. Track decisions in `07_renders/render_qa.json`.
 
+`render_qa` approval also runs automatic checks on every accepted local image path:
+
+- image path exists and is local
+- accepted image path matches the panel's `render_results.json` output path
+- file is non-empty and readable
+- dimensions are at least 64x64
+- image is not blank or near-uniform
+- `07_renders/render_contact_sheet.jpg` is available after rendering when local panel images exist
+
 QA should classify each issue:
 
 - prompt issue: wording or negative prompt needs correction
@@ -148,6 +155,22 @@ QA should classify each issue:
 - storyboard issue: panel action/camera/page plan needs reopening
 - backend issue: seed, strength, LoRA, sampler, or resolution
 - assembly issue: crop or lettering can be fixed later
+
+Accepted panels must record machine-readable checks:
+
+```json
+{
+  "panel_id": "p001_01",
+  "image": "07_renders/p001_01_v001.png",
+  "checks": {
+    "style_pass": true,
+    "identity_pass": true,
+    "anchor_pass": true,
+    "lettering_pass": true,
+    "panel_meaning_pass": true
+  }
+}
+```
 
 Approve `render_qa` only when accepted panels preserve style, identity, anchors, panel meaning, and no generated lettering.
 

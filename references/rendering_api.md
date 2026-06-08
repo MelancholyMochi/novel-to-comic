@@ -22,12 +22,19 @@ Real image backends must render from a locked storyboard package by default:
 ```text
 project/
   PROJECT_INDEX.md
+  01_style/
+    style_approval.json            style_sample gate
+  02_characters/
+    character_approval.json        character_design gate
+  03_anchors/
+    anchor_approval.json           anchor_assets gate
   05_storyboard/
     storyboard.json                editable draft
+    storyboard_prompt_approval.json
   06_production/
     render_package/
       storyboard.locked.json       approved render input
-      storyboard_approval.json     approval metadata and storyboard hash
+      storyboard_approval.json     lock metadata and storyboard hash
       render_manifest.json
       prompts.md
 ```
@@ -36,10 +43,16 @@ Create the package after human review:
 
 ```bash
 python3 scripts/validate_storyboard.py projects/sample/05_storyboard/storyboard.json
-python3 scripts/lock_storyboard.py projects/sample --approved-by feifan
+python3 scripts/approval_gates.py status projects/sample
+python3 scripts/lock_storyboard.py projects/sample --approved-by reviewer
 ```
 
-`scripts/render_panels.py` allows `manual` prompt review on draft storyboards. For `openai_images`, `custom_http`, `comfyui`, and `stable_diffusion`, it checks the adjacent `storyboard_approval.json` and refuses to render if the storyboard hash no longer matches. It also requires every panel character to have approved `characters[].ref_images` and matching panel-level `character_refs`. Use `--allow-unapproved` only for deliberate experiments.
+There are two approval layers:
+
+- Stage gates live in project folders. `lock_storyboard.py` refuses to create the render package until `style_sample`, `character_design`, `anchor_assets`, `page_plan`, and `storyboard_prompts` are approved. The storyboard stage gate writes `05_storyboard/storyboard_prompt_approval.json`.
+- The render package then records `06_production/render_package/storyboard_approval.json`, which is lock metadata containing the approved storyboard hash. `render_panels.py` checks this adjacent file for real image backends and refuses to render if the locked storyboard hash no longer matches.
+
+`scripts/render_panels.py` allows `manual` prompt review on draft storyboards. For `openai_images`, `custom_http`, `comfyui`, and `stable_diffusion`, render from `06_production/render_package/storyboard.locked.json` by default. It also requires every panel character to have approved `characters[].ref_images` and matching panel-level `character_refs`. Use `--allow-unapproved` only for deliberate experiments.
 
 Every rendering backend should accept a panel render job:
 
@@ -287,10 +300,10 @@ NOVEL_TO_COMIC_IMAGE_API_KEY="..." \
 python3 scripts/render_panels.py projects/sample/06_production/render_package/storyboard.locked.json projects/sample/07_renders --backend custom_http --limit 1
 ```
 
-For the built-in image-to-image edit endpoint at `http://10.176.60.8:8010/edit`, use `multipart_edit`:
+For multipart image-to-image edit servers, use `multipart_edit`:
 
 ```bash
-NOVEL_TO_COMIC_IMAGE_API_URL="http://10.176.60.8:8010/edit" \
+NOVEL_TO_COMIC_IMAGE_API_URL="https://your-server.example/edit" \
 NOVEL_TO_COMIC_IMAGE_API_PROTOCOL="multipart_edit" \
 NOVEL_TO_COMIC_IMAGE_SEED="60" \
 NOVEL_TO_COMIC_IMAGE_STEPS="32" \
@@ -435,7 +448,7 @@ Use PIL/Pillow to combine individual panel renders into full comic pages:
 - Export full-page PNGs to `08_pages/`; add `--pdf` and/or `--cbz` for packaged reading copies.
 
 ```bash
-python3 scripts/assemble_pages.py 05_storyboard/storyboard.json 07_renders 08_pages --pdf --cbz
+python3 scripts/assemble_pages.py 06_production/render_package/storyboard.locked.json 07_renders 08_pages --pdf --cbz
 ```
 
 **No AI is used for assembly.** AI compositing is unreliable for precise layout and introduces artifacts at panel boundaries.

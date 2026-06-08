@@ -16,8 +16,13 @@ Panel 1: Wang opens the door and sees the spirit painting a skin.
 
 Director adaptation:
 
+Style is intentionally not repeated inside each panel. The project or renderer supplies the approved style contract; panels only carry `content_prompt` for story, camera, continuity, composition, and text-safe space.
+
 ```json
 {
+  "project": {
+    "style_bible_id": "horror_manga_bw"
+  },
   "source_beats": [
     {
       "beat_id": "beat_001",
@@ -69,8 +74,11 @@ Director adaptation:
           "dialogue": [],
           "caption": "",
           "sfx": ["creak"],
-          "prompt": "Comic panel, horror period drama. char_wang in a plain scholar robe approaches a closed wooden door at night, tense shoulders, one hand raised, dim corridor, oil-lamp glow leaking from the crack, leave clean negative space near top left, no text.",
+          "content_prompt": "char_wang in a plain scholar robe approaches a closed wooden door at night, tense shoulders, one hand raised, dim corridor, oil-lamp glow leaking from the crack, leave clean negative space near top left, no text.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "modern clothes, extra characters, changed costume, text, watermark",
+          "style_anchors": ["horror_manga_bw"],
           "continuity_dependencies": ["door closed", "Wang outside"],
           "continuity_changes": ["Wang touches the door"],
           "director_reason": "The approach panel creates physical distance and gives the reader time to anticipate danger."
@@ -98,8 +106,11 @@ Director adaptation:
           "dialogue": [],
           "caption": "",
           "sfx": [],
-          "prompt": "Comic insert panel, narrow door crack glowing with warm oil-lamp light, dark wooden panels, a distorted moving shadow barely visible inside, high contrast horror mood, no text.",
+          "content_prompt": "Narrow door crack glowing with warm oil-lamp light, dark wooden panels, a distorted moving shadow barely visible inside, restricted insert view, no text.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "wide open door, visible full monster, text, watermark",
+          "style_anchors": ["horror_manga_bw"],
           "continuity_dependencies": ["same wooden door", "lamp inside room"],
           "continuity_changes": ["door slightly open"],
           "director_reason": "The insert delays the reveal and turns the door into a visual threshold."
@@ -127,8 +138,11 @@ Director adaptation:
           "dialogue": [],
           "caption": "",
           "sfx": ["scratch"],
-          "prompt": "Comic panel from a restricted doorway POV, back view of char_spirit seated at a low table, long hair falling down, brush hand moving, dim oil lamp, room details partially obscured by door frame, horror suspense, no text.",
+          "content_prompt": "Restricted doorway POV, back view of char_spirit seated at a low table, long hair falling down, brush hand moving, dim oil lamp, room details partially obscured by door frame, no text.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "front-facing face, modern table, extra characters, text, watermark",
+          "style_anchors": ["horror_manga_bw"],
           "continuity_dependencies": ["spirit inside room", "Wang outside sees through crack"],
           "continuity_changes": ["spirit unaware of Wang"],
           "director_reason": "The back view preserves mystery while giving the reader a forbidden glimpse."
@@ -156,8 +170,11 @@ Director adaptation:
           "dialogue": [],
           "caption": "",
           "sfx": ["drip"],
-          "prompt": "Horror comic insert panel, a painted human skin hanging on a wooden rack beside an oil lamp, wet ink sheen, brush tray below, shadows crawling across the wall, leave no readable text, high contrast.",
+          "content_prompt": "Painted human skin hanging on a wooden rack beside an oil lamp, wet ink sheen, brush tray below, shadows crawling across the wall, restricted low insert angle, leave no readable text.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "gore excess, modern props, text, watermark, extra people",
+          "style_anchors": ["horror_manga_bw"],
           "continuity_dependencies": ["skin rack near lamp"],
           "continuity_changes": ["human skin established as room prop"],
           "director_reason": "The object insert makes the reveal concrete and more frightening than a caption."
@@ -185,8 +202,11 @@ Director adaptation:
           "dialogue": [],
           "caption": "",
           "sfx": [],
-          "prompt": "Extreme close-up horror comic panel of char_wang's eye, pupil contracted, tiny reflection of warm lamplight and hanging skin shape, sweat at brow, fear and disbelief, no text.",
+          "content_prompt": "Extreme close-up of char_wang's eye, pupil contracted, tiny reflection of warm lamplight and hanging skin shape, sweat at brow, fear and disbelief, no text.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "changed face, different eye color, text, watermark, extra eyes",
+          "style_anchors": ["horror_manga_bw"],
           "continuity_dependencies": ["Wang outside door", "lamp reflection"],
           "continuity_changes": ["Wang understands the danger"],
           "director_reason": "The reaction panel converts information into emotion."
@@ -214,8 +234,11 @@ Director adaptation:
           "dialogue": [],
           "caption": "",
           "sfx": [],
-          "prompt": "Close-up horror comic panel from doorway POV, char_spirit turning over one shoulder, brush still raised, half-lit face, calm threatening expression, door frame cutting the composition, high contrast oil-lamp lighting, no text.",
+          "content_prompt": "Close-up from doorway POV, char_spirit turning over one shoulder, brush still raised, half-lit face, calm threatening expression, door frame cutting the composition, oil-lamp lighting, no text.",
+          "style_prompt": "",
+          "prompt": "",
           "negative_prompt": "full bright smile, modern makeup, extra characters, text, watermark",
+          "style_anchors": ["horror_manga_bw"],
           "continuity_dependencies": ["spirit seated at table", "brush in hand", "door crack POV"],
           "continuity_changes": ["spirit notices Wang"],
           "director_reason": "The final panel turns Wang from observer into prey and creates the next-page hook."

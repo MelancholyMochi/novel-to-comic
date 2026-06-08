@@ -86,7 +86,7 @@ Cover prompts should include:
 - title-safe negative space
 - main visual hierarchy
 - genre and tone
-- style preset prompt anchor
+- approved style contract
 - clear light/value plan
 - text-free art instruction unless lettering is intentionally rendered later
 - no generated text, no watermark
@@ -100,7 +100,7 @@ Main subject: {subject hierarchy and pose}.
 Composition: {large readable silhouette, title-safe area, author-credit space}.
 Mood: {genre promise, emotional tone}.
 Setting/motif: {specific motif}.
-Style: {style_preset prompt_anchor}.
+Style contract: {approved style_contract medium, line, shading, palette, composition}.
 Detail balance: rich controlled detail, clear focal hierarchy, secondary details subordinate to main silhouette, readable at thumbnail size.
 Production notes: text-free art variant, leave clean negative space for title and author credit.
 Negative: generated text, watermark, logo, unreadable typography area, random extra characters, inconsistent costume, photorealistic drift unless requested.

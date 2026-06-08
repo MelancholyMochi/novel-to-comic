@@ -36,25 +36,31 @@ Use $novel-to-comic to validate 05_storyboard/storyboard.json, lock the approved
 Run a local smoke test:
 
 ```bash
-python3 skills/novel-to-comic/scripts/smoke_test.py
+python3 scripts/smoke_test.py
+```
+
+Check a project for workflow drift:
+
+```bash
+python3 scripts/doctor.py projects/sample_scene --require-character-refs
 ```
 
 Prepare a project from a plain-text novel or chapter:
 
 ```bash
-python3 skills/novel-to-comic/scripts/prepare_project.py skills/novel-to-comic/examples/sample_scene.txt /private/tmp/sample_scene --title "Sample Scene"
+python3 scripts/prepare_project.py examples/sample_scene.txt projects/sample_scene --title "Sample Scene"
 ```
 
 Apply a style preset:
 
 ```bash
-python3 skills/novel-to-comic/scripts/apply_style_preset.py /private/tmp/sample_scene/00_source/series_bible.json horror_manga_bw
+python3 scripts/apply_style_preset.py projects/sample_scene/00_source/series_bible.json horror_manga_bw
 ```
 
 Apply user workflow options:
 
 ```bash
-python3 skills/novel-to-comic/scripts/apply_user_options.py /private/tmp/sample_scene \
+python3 scripts/apply_user_options.py projects/sample_scene \
   --set output_mode=storyboard_prompts \
   --set style_preset=horror_manga_bw \
   --set render_backend=manual
@@ -63,26 +69,32 @@ python3 skills/novel-to-comic/scripts/apply_user_options.py /private/tmp/sample_
 Validate a storyboard:
 
 ```bash
-python3 skills/novel-to-comic/scripts/validate_storyboard.py skills/novel-to-comic/examples/sample_storyboard.json
+python3 scripts/validate_storyboard.py examples/sample_storyboard.json
+```
+
+Validate the production-ready micro example with approved mock refs:
+
+```bash
+python3 scripts/validate_storyboard.py examples/mini_production_storyboard.json --require-character-refs
 ```
 
 Create render jobs without calling an image API:
 
 ```bash
-python3 skills/novel-to-comic/scripts/render_panels.py skills/novel-to-comic/examples/sample_storyboard.json /private/tmp/sample_scene/07_renders --backend manual
+python3 scripts/render_panels.py examples/sample_storyboard.json projects/sample_scene/07_renders --backend manual
 ```
 
 Lock the reviewed storyboard before real image generation:
 
 ```bash
-python3 skills/novel-to-comic/scripts/lock_storyboard.py /private/tmp/sample_scene --approved-by feifan
+python3 scripts/lock_storyboard.py projects/sample_scene --approved-by reviewer
 ```
 
 Render with OpenAI Images when configured:
 
 ```bash
 OPENAI_API_KEY=... NOVEL_TO_COMIC_IMAGE_MODEL=gpt-image-2 \
-python3 skills/novel-to-comic/scripts/render_panels.py /private/tmp/sample_scene/06_production/render_package/storyboard.locked.json /private/tmp/sample_scene/07_renders --backend openai_images
+python3 scripts/render_panels.py projects/sample_scene/06_production/render_package/storyboard.locked.json projects/sample_scene/07_renders --backend openai_images
 ```
 
 Render one test panel with a custom remote image API:
@@ -90,7 +102,7 @@ Render one test panel with a custom remote image API:
 ```bash
 NOVEL_TO_COMIC_IMAGE_API_URL="https://your-server.example/render" \
 NOVEL_TO_COMIC_IMAGE_API_KEY="..." \
-python3 skills/novel-to-comic/scripts/render_panels.py /private/tmp/sample_scene/06_production/render_package/storyboard.locked.json /private/tmp/sample_scene/07_renders --backend custom_http --limit 1
+python3 scripts/render_panels.py projects/sample_scene/06_production/render_package/storyboard.locked.json projects/sample_scene/07_renders --backend custom_http --limit 1
 ```
 
 ## Recommended Product Loop

@@ -16,6 +16,7 @@ VALID_RISKS = {"low", "medium", "high"}
 VALID_SHOT_SIZES = {"close_up", "medium", "wide", "symbolic", "silhouette"}
 VALID_ANGLES = {"eye_level", "low_angle", "high_angle", "dutch_angle"}
 VALID_VIEWPOINTS = {"objective", "character_pov", "restricted"}
+STYLE_PRESETS_PATH = Path(__file__).resolve().parents[1] / "assets" / "style_presets.json"
 
 
 def write_if_missing(path: Path, text: str) -> bool:
@@ -26,6 +27,30 @@ def write_if_missing(path: Path, text: str) -> bool:
     return True
 
 
+def cover_style_contract_text(style_preset: str) -> str:
+    try:
+        presets = json.loads(STYLE_PRESETS_PATH.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        presets = {}
+    preset = presets.get(style_preset) if isinstance(presets, dict) else None
+    contract = preset.get("style_contract") if isinstance(preset, dict) else None
+    if not isinstance(contract, dict):
+        return f"Style contract: fill approved structured style_contract for {style_preset}."
+    labels = [
+        ("medium", "Medium"),
+        ("line", "Line"),
+        ("shading", "Shading"),
+        ("palette", "Palette"),
+        ("composition", "Composition"),
+    ]
+    lines = [f"Style contract for {style_preset}:"]
+    for key, label in labels:
+        value = str(contract.get(key) or "").strip()
+        if value:
+            lines.append(f"{label}: {value}.")
+    return "\n".join(lines)
+
+
 def init_cover_package(
     project_dir: Path,
     title: str,
@@ -34,6 +59,7 @@ def init_cover_package(
     style_preset: str,
 ) -> list[Path]:
     created: list[Path] = []
+    style_contract = cover_style_contract_text(style_preset)
     brief = f"""# {title} Cover Brief
 
 ## Project
@@ -43,6 +69,7 @@ def init_cover_package(
 - Trim or aspect ratio: {aspect_ratio}
 - Target audience:
 - Style preset: {style_preset}
+- Style contract: see `cover_prompts.md`
 
 ## Reader Promise
 
@@ -82,7 +109,7 @@ Main subject:
 Composition: clear title-safe negative space and author-credit space.
 Mood:
 Setting/motif:
-Style: {style_preset}.
+{style_contract}
 Detail balance: rich controlled detail, clear focal hierarchy, readable at thumbnail size.
 Production notes: text-free art variant.
 Negative: generated text, watermark, logo, unreadable typography area, random extra characters.

@@ -2,10 +2,14 @@
 
 Use panel prompts that are concrete, visual, and continuity-aware.
 
-## Panel Prompt Template
+## Content Prompt Template
+
+Keep story content separate from visual style. Panel-level `content_prompt` owns narrative content, camera, action, continuity, composition, and text-safe space. It should not repeat the project style preset, medium, line texture, palette, screentone, brushwork, or anti-AI style tokens. The renderer combines `content_prompt` with the approved style contract from `style_anchors`, `style_prompt`, `global_style`, or `assets/style_presets.json`.
+
+Style contracts are structured fields, not keyword strings: `medium`, `line`, `shading`, `palette`, `composition`, and `negative_style` are the minimum stable fields. Extra fields such as `texture`, `character_rendering`, and `background_density` may be added when they help preserve consistency.
 
 ```text
-Comic panel, {format/style}. {character references with visual anchors}. 
+{character references with visual anchors}.
 Scene: {location and time}. Location anchor: {repeat stable room/corridor/street anchor and light source from locations[].prompt_anchor}. 
 Action: {one clear action}. 
 Expression: {specific emotion}. 
@@ -17,6 +21,8 @@ Lighting and mood: {lighting, weather, color mood}.
 Leave clean negative space for {dialogue/caption placement} if needed. 
 No text, no letters, no captions, no speech bubbles, no sound effects, no signs, no watermark, no extra limbs, no character design changes.
 ```
+
+Optional panel-level `style_prompt` is only for local style exceptions such as "flashback panel uses softer graphite shading" or "dream panel uses heavier blacks." Do not put scene action or plot information in `style_prompt`.
 
 ## Camera Prompt Rule
 
@@ -211,14 +217,14 @@ For stubborn realism drift, add a stronger second line:
 uncanny valley, perfect skin, cosmetic ad, over-rendered, wax figure, soft focus
 ```
 
-Use positive style anchors instead of only negative pressure:
+Use positive style contract fields instead of only negative pressure:
 
 ```text
 hand-drawn comic line art, visible ink lines, controlled texture,
 natural paper or print texture, style-appropriate shading
 ```
 
-Choose texture tokens from the selected style preset. Do not force crosshatching, screentone, or dry brush onto watercolor, webtoon, pencil, or animation-style projects unless that is the chosen style.
+Choose texture language from the selected style contract. Do not force crosshatching, screentone, or dry brush onto watercolor, webtoon, pencil, or animation-style projects unless that is the chosen style.
 
 ### Model-Aware Tuning
 

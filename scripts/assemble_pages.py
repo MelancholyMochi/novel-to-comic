@@ -7,10 +7,13 @@ import argparse
 import json
 import os
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
+
+from approval_gates import gate_is_approved
 
 # ── Page geometry ──────────────────────────────────────────────
 PAGE_W = 1800
@@ -20,6 +23,24 @@ GUTTER = 16
 CONTENT_W = PAGE_W - 2 * MARGIN
 CONTENT_H = PAGE_H - 2 * MARGIN
 ASPECT_RATIO_MAP = {"16:9": 16 / 9, "3:2": 3 / 2, "2:3": 2 / 3, "9:16": 9 / 16, "1:1": 1.0}
+
+
+def write_experiment_marker(output_dir: Path, storyboard_path: Path) -> None:
+    (output_dir / "UNAPPROVED_EXPERIMENT.json").write_text(
+        json.dumps(
+            {
+                "experimental": True,
+                "approved_for_production": False,
+                "reason": "page assembly ran before render_qa approval",
+                "source_storyboard": str(storyboard_path.resolve()),
+                "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
 # ── Font setup ─────────────────────────────────────────────────
 DIALOGUE_FONT_SIZE = 22
@@ -676,9 +697,18 @@ def default_export_stem(storyboard_path: Path) -> str:
     return storyboard_path.stem.replace(".locked", "") or "comic"
 
 
+def project_dir_for_storyboard(storyboard_path: Path) -> Path:
+    parent = storyboard_path.resolve().parent
+    if parent.name == "render_package" and parent.parent.name == "06_production":
+        return parent.parent.parent
+    if parent.name == "05_storyboard":
+        return parent.parent
+    return parent
+
+
 # ── Main ───────────────────────────────────────────────────────
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("storyboard", type=Path)
     parser.add_argument("render_dir", type=Path)
@@ -687,9 +717,21 @@ def main():
     parser.add_argument("--pdf", action="store_true", help="Also export assembled pages as a single PDF")
     parser.add_argument("--cbz", action="store_true", help="Also export assembled pages as a CBZ archive")
     parser.add_argument("--export-stem", default=None, help="Base filename for PDF/CBZ exports")
+    parser.add_argument(
+        "--allow-unapproved-render-qa",
+        action="store_true",
+        help="Allow page assembly before render_qa approval; use only for previews or experiments",
+    )
     args = parser.parse_args()
 
     storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
+    if not args.allow_unapproved_render_qa and not gate_is_approved(project_dir_for_storyboard(args.storyboard), "render_qa"):
+        print(
+            "ERROR: Refusing page assembly before render_qa approval. "
+            "Review calibration/batch renders in 07_renders/render_qa.json and approve render_qa first. "
+            "Use --allow-unapproved-render-qa only for previews or experiments."
+        )
+        return 1
     pages = storyboard.get("pages", [])
     total = len(pages)
 
@@ -708,9 +750,12 @@ def main():
         write_pdf(page_paths, args.output_dir / f"{export_stem}.pdf")
     if args.cbz:
         write_cbz(page_paths, args.output_dir / f"{export_stem}.cbz")
+    if args.allow_unapproved_render_qa:
+        write_experiment_marker(args.output_dir, args.storyboard)
 
     print(f"Done — {len(page_paths)} of {total} pages assembled to {args.output_dir}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

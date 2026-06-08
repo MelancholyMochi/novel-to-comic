@@ -80,19 +80,27 @@ When helping the user choose:
 Apply a preset with:
 
 ```bash
-python3 skills/novel-to-comic/scripts/apply_style_preset.py series_bible.json western_horror_bw
+python3 scripts/apply_style_preset.py series_bible.json western_horror_bw
 ```
 
-## Style Fields
+## Style Contract Fields
 
-- `format`: manga page, Western comic page, webtoon, storyboard
-- `color_mode`: black-and-white, limited palette, full color
+Bundled presets define a structured `style_contract`. Use this contract when writing render prompts; do not copy a single keyword-string style anchor into each panel.
+
+Keep bundled preset fields brief. A preset should be a compact visual contract, not a full art-direction paragraph. The panel `content_prompt`, references, and director notes carry the scene-specific detail.
+
+- `medium`: manga page, Western comic page, webtoon, storyboard, or cover-art medium
 - `line`: thin clean line, rough ink, heavy contour, painterly edge
 - `shading`: screentone, cel shading, watercolor wash, noir shadows
-- `camera_language`: cinematic, theatrical, intimate, kinetic action, quiet slice-of-life
-- `background_detail`: minimal, moderate, dense
-- `character_exaggeration`: realistic, semi-realistic, stylized, chibi
-- `mood`: romantic, eerie, comedic, tragic, adventurous, tense
+- `palette`: black-and-white, limited palette, full color, or specific color plan
+- `composition`: cinematic, theatrical, intimate, kinetic action, quiet slice-of-life
+- `negative_style`: style-drift and unwanted-rendering controls
+
+Optional stabilizers:
+
+- `texture`: paper, brush, print, pencil, wash, or material surface
+- `background_density`: minimal, moderate, dense, or organized rich detail
+- `character_rendering`: realistic, semi-realistic, stylized, chibi, or genre-specific acting
 
 ## Detail Balance
 

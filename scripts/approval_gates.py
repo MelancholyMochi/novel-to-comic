@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from gate_validators import validate_gate_artifacts
 from project_paths import artifact_path, ensure_stage_dirs, write_project_index
 
 
@@ -266,8 +267,27 @@ def gate_is_approved(project_dir: Path, gate_id: str) -> bool:
     return bool(record.get("approved")) and str(record.get("status")) == "approved"
 
 
+def unapproved_gates(project_dir: Path, gate_ids: list[str] | tuple[str, ...]) -> list[str]:
+    return [gate_id for gate_id in gate_ids if not gate_is_approved(project_dir, gate_id)]
+
+
 def missing_prerequisites(project_dir: Path, gate_id: str) -> list[str]:
     return [required for required in GATES[gate_id]["requires"] if not gate_is_approved(project_dir, required)]
+
+
+def downstream_gates(gate_id: str) -> list[str]:
+    downstream: list[str] = []
+    seen: set[str] = set()
+    frontier = [gate_id]
+    while frontier:
+        current = frontier.pop(0)
+        for candidate, gate in GATES.items():
+            if candidate in seen or current not in gate["requires"]:
+                continue
+            seen.add(candidate)
+            downstream.append(candidate)
+            frontier.append(candidate)
+    return downstream
 
 
 def approve_gate(
@@ -277,12 +297,17 @@ def approve_gate(
     notes: str,
     confirm_dod: bool,
     allow_missing_prereqs: bool,
+    allow_invalid_artifacts: bool,
 ) -> Path:
     if not confirm_dod:
         raise SystemExit("Approval requires --confirm-dod so the approver explicitly accepts the gate checklist.")
     missing = missing_prerequisites(project_dir, gate_id)
     if missing and not allow_missing_prereqs:
         raise SystemExit(f"Missing prerequisite approvals for {gate_id}: {', '.join(missing)}")
+    artifact_errors = validate_gate_artifacts(project_dir, gate_id)
+    if artifact_errors and not allow_invalid_artifacts:
+        message = "\n".join(f"- {error}" for error in artifact_errors)
+        raise SystemExit(f"Gate artifact validation failed for {gate_id}:\n{message}")
     record = load_record(project_dir, gate_id)
     record.update(
         {
@@ -293,12 +318,16 @@ def approve_gate(
             "definition_of_done_confirmed": True,
             "notes": notes,
             "missing_prerequisites_allowed": missing if missing else [],
+            "artifact_validation": {
+                "status": "bypassed" if artifact_errors else "passed",
+                "errors_allowed": artifact_errors,
+            },
         }
     )
     return write_record(project_dir, gate_id, record)
 
 
-def reopen_gate(project_dir: Path, gate_id: str, reopened_by: str, reason: str) -> Path:
+def reopen_gate(project_dir: Path, gate_id: str, reopened_by: str, reason: str) -> tuple[Path, list[Path]]:
     record = load_record(project_dir, gate_id)
     record.update(
         {
@@ -309,7 +338,23 @@ def reopen_gate(project_dir: Path, gate_id: str, reopened_by: str, reason: str) 
             "reopen_reason": reason,
         }
     )
-    return write_record(project_dir, gate_id, record)
+    reopened_path = write_record(project_dir, gate_id, record)
+    stale_paths: list[Path] = []
+    for downstream_gate_id in downstream_gates(gate_id):
+        downstream_record = load_record(project_dir, downstream_gate_id)
+        if not downstream_record.get("approved"):
+            continue
+        downstream_record.update(
+            {
+                "status": "stale",
+                "approved": False,
+                "stale_because": gate_id,
+                "stale_at": utc_now(),
+                "stale_reason": reason,
+            }
+        )
+        stale_paths.append(write_record(project_dir, downstream_gate_id, downstream_record))
+    return reopened_path, stale_paths
 
 
 def status_lines(project_dir: Path) -> list[str]:
@@ -345,6 +390,11 @@ def main() -> int:
     approve_parser.add_argument("--notes", default="")
     approve_parser.add_argument("--confirm-dod", action="store_true")
     approve_parser.add_argument("--allow-missing-prereqs", action="store_true")
+    approve_parser.add_argument(
+        "--allow-invalid-artifacts",
+        action="store_true",
+        help="Approve even when gate artifact validation fails; use only for deliberate experiments",
+    )
 
     reopen_parser = subparsers.add_parser("reopen", help="Reopen an approved gate for changes")
     reopen_parser.add_argument("project_dir", type=Path)
@@ -372,12 +422,15 @@ def main() -> int:
             args.notes,
             args.confirm_dod,
             args.allow_missing_prereqs,
+            args.allow_invalid_artifacts,
         )
         print(f"Approved {args.gate_id}: {path}")
         return 0
     if args.command == "reopen":
-        path = reopen_gate(args.project_dir, args.gate_id, args.reopened_by, args.reason)
+        path, stale_paths = reopen_gate(args.project_dir, args.gate_id, args.reopened_by, args.reason)
         print(f"Reopened {args.gate_id}: {path}")
+        for stale_path in stale_paths:
+            print(f"Marked stale: {stale_path}")
         return 0
     return 1
 

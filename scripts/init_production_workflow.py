@@ -48,12 +48,15 @@ def init_project(project_dir: Path, title: str) -> list[Path]:
             artifact_path(project_dir, "style_brief.json"),
             {
                 "style_preset": "",
-                "line_language": "",
-                "palette_or_value_plan": "",
-                "texture": "",
+                "style_contract": {
+                    "medium": "",
+                    "line": "",
+                    "shading": "",
+                    "palette": "",
+                    "composition": "",
+                    "negative_style": "",
+                },
                 "panel_density": "",
-                "approved_style_tokens": [],
-                "negative_style_tokens": [],
                 "style_sample_images": [],
             },
         ),
@@ -89,7 +92,19 @@ def init_project(project_dir: Path, title: str) -> list[Path]:
         ),
         (
             artifact_path(project_dir, "render_qa.json"),
-            {"accepted_panels": [], "rejected_panels": [], "missing_panels": [], "rerender_instructions": []},
+            {
+                "accepted_panels": [],
+                "rejected_panels": [],
+                "missing_panels": [],
+                "rerender_instructions": [],
+                "accepted_panel_checklist": [
+                    "style_pass",
+                    "identity_pass",
+                    "anchor_pass",
+                    "lettering_pass",
+                    "panel_meaning_pass",
+                ],
+            },
         ),
     ]
     for path, data in defaults:
@@ -97,7 +112,7 @@ def init_project(project_dir: Path, title: str) -> list[Path]:
             created.append(path)
 
     text_defaults = [
-        (artifact_path(project_dir, "style_prompts.md"), f"# {title} Style Prompts\n\n"),
+        (artifact_path(project_dir, "style_prompts.md"), f"# {title} Style Prompts\n\nUse the approved structured style contract here.\n"),
         (artifact_path(project_dir, "character_prompts.md"), f"# {title} Character Prompts\n\n"),
         (artifact_path(project_dir, "anchor_prompts.md"), f"# {title} Anchor Prompts\n\n"),
     ]

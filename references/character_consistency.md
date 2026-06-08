@@ -160,7 +160,7 @@ Before starting any batch render, run a scan:
 
 ```python
 for panel in panels:
-    prompt = panel["prompt"]
+    prompt = panel.get("content_prompt") or panel.get("prompt", "")
     chars = panel.get("characters", [])
     for char_id in chars:
         if char_id == "char_narrator":
@@ -174,7 +174,7 @@ for panel in panels:
 
 ## Rule 7: Character Sheet as Source of Truth
 
-Before generating any panel prompts, define the canonical physical description in `characters.json`. Every panel prompt derives its character description from this sheet — never invent new traits per panel.
+Before generating any panel `content_prompt` values, define the canonical physical description in `characters.json`. Every panel that shows a character must derive identity wording from this sheet, either directly in `content_prompt` or when the renderer composes the final render prompt. Never invent new traits per panel.
 
 ```json
 {
@@ -191,7 +191,11 @@ Before generating any panel prompts, define the canonical physical description i
 }
 ```
 
-The `prompt_anchor` is the canonical string injected into every panel prompt. The `negative_anchor` is the canonical string appended to every negative prompt.
+The `prompt_anchor` is an identity anchor, not a style prompt. It should describe stable physical traits only: face, hair, build, clothing, distinctive marks, and other continuity-critical identity details. Put it in the panel `content_prompt` when the character appears, or have the renderer add it while composing the final render prompt.
+
+The `negative_anchor` is identity-specific negative wording, such as forbidden hairstyles, clothing, age, build, or anatomy drift. Append it to the panel `negative_prompt` or renderer-composed final negative prompt.
+
+Do not put medium, palette, linework, shading, brushwork, genre style, or anti-AI style tokens in character anchors. Project-level visual style belongs in the approved `style_contract`, `style_anchors`, and rare panel-local `style_prompt`.
 
 ## Why This Matters
 
@@ -202,4 +206,4 @@ AI image models do NOT have memory across generations. Each panel is an independ
 - Clothing will modernize (1920s → contemporary)
 - Age will shift (30s → 50s → 20s)
 
-Character reference images help but are NOT sufficient alone — the model may prioritize the base image composition or prompt description over the reference. The prompt + negative prompt + reference image must ALL agree on what the character looks like.
+Character reference images help but are NOT sufficient alone — the model may prioritize the base image composition or prompt description over the reference. The content/final prompt + identity negative prompt + reference image must ALL agree on what the character looks like.

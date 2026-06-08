@@ -96,12 +96,15 @@ def write_project(source: Path, output_dir: Path, title: str) -> None:
         json.dumps(
             {
                 "style_preset": "",
-                "line_language": "",
-                "palette_or_value_plan": "",
-                "texture": "",
+                "style_contract": {
+                    "medium": "",
+                    "line": "",
+                    "shading": "",
+                    "palette": "",
+                    "composition": "",
+                    "negative_style": "",
+                },
                 "panel_density": "",
-                "approved_style_tokens": [],
-                "negative_style_tokens": [],
                 "style_sample_images": [],
             },
             ensure_ascii=False,
@@ -127,7 +130,7 @@ def write_project(source: Path, output_dir: Path, title: str) -> None:
         encoding="utf-8",
     )
     artifact_path(output_dir, "style_prompts.md").write_text(
-        f"# {title} Style Prompts\n\nUse approved style tokens here before character or page production.\n",
+        f"# {title} Style Prompts\n\nUse the approved structured style contract here before character or page production.\n",
         encoding="utf-8",
     )
     artifact_path(output_dir, "adaptation_notes.md").write_text(

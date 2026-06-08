@@ -23,6 +23,23 @@ The default directing reference is `references/comic_directing.md`. It consolida
 | Production | Prepare real rendering | approved gates, `06_production/render_package/`, `07_renders/` |
 | Render/Layout | Render or assemble approved pages | `07_renders/`, `08_pages/` |
 
+## Install
+
+Clone this repository into your Codex skills directory:
+
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/novel-to-comic.git ~/.codex/skills/novel-to-comic
+```
+
+Install the helper dependency:
+
+```bash
+cd ~/.codex/skills/novel-to-comic
+python3 -m pip install -r requirements.txt
+```
+
+Then restart Codex or refresh skills so `$novel-to-comic` is available.
+
 ## Invoke In Codex
 
 ```text
@@ -41,14 +58,17 @@ Lite direction:
 Use $novel-to-comic to adapt this scene into a quick comic director draft. Keep it lightweight: beat map, character sketch, and 1-page panel rhythm only.
 ```
 
-## Run The Helpers
+## Verify
 
 The helper scripts cover project setup, approval gates, staged artifact archiving, cover package initialization/validation, storyboard validation, locking, rendering, layout, and lean skill export. The production route uses `references/production_workflow.md`.
 
-Requirements: Python 3.9+ and Pillow. Install the helper dependency from this directory with:
+Requirements: Python 3.9+ and Pillow. From this directory:
 
 ```bash
-python3 -m pip install -r requirements.txt
+python3 scripts/validate_style_presets.py
+python3 scripts/validate_storyboard.py examples/sample_storyboard.json
+python3 scripts/validate_storyboard.py examples/mini_production_storyboard.json --require-character-refs
+python3 scripts/smoke_test.py
 ```
 
 The storyboard validator now also warns when an abstract force such as illness, death, fate, or memory appears to be literalized with a high-risk visual prop or accent color.
@@ -91,7 +111,7 @@ Initialize and inspect production approval gates:
 ```bash
 python3 scripts/approval_gates.py init projects/sample
 python3 scripts/approval_gates.py status projects/sample
-python3 scripts/approval_gates.py approve projects/sample style_sample --approved-by feifan --confirm-dod
+python3 scripts/approval_gates.py approve projects/sample style_sample --approved-by reviewer --confirm-dod
 ```
 
 Validate the bundled sample:
@@ -127,7 +147,7 @@ python3 scripts/assemble_pages.py projects/sample/05_storyboard/storyboard.json 
 Lock an approved storyboard into a render package:
 
 ```bash
-python3 scripts/lock_storyboard.py projects/sample --approved-by feifan
+python3 scripts/lock_storyboard.py projects/sample --approved-by reviewer
 ```
 
 Render with OpenAI Images when configured:
@@ -145,10 +165,10 @@ NOVEL_TO_COMIC_IMAGE_API_KEY="..." \
 python3 scripts/render_panels.py projects/sample/06_production/render_package/storyboard.locked.json projects/sample/07_renders --backend custom_http --limit 1
 ```
 
-Render against the bundled image-to-image edit service preset:
+Render against a multipart image-to-image edit endpoint:
 
 ```bash
-NOVEL_TO_COMIC_IMAGE_API_URL="http://10.176.60.8:8010/edit" \
+NOVEL_TO_COMIC_IMAGE_API_URL="https://your-server.example/edit" \
 NOVEL_TO_COMIC_IMAGE_API_PROTOCOL="multipart_edit" \
 NOVEL_TO_COMIC_IMAGE_SEED="60" \
 NOVEL_TO_COMIC_IMAGE_STEPS="32" \

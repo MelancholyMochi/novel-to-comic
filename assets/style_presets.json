@@ -13,8 +13,17 @@
     "panel_density": "5-7 panels per normal page, 1-3 for reveals or dread",
     "gutter": "narrow white gutters",
     "lettering": "clean white speech bubbles, restrained captions, sharp horror SFX",
-    "prompt_anchor": "black-and-white horror manga panel, hand-drawn ink line art, thin ink line with rough dry-brush edges, dense screentone shadows, visible crosshatching, cinematic restricted viewpoint, natural paper texture, no digital smooth look",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art smooth shading, bloom lighting, CGI, uncanny valley, perfect skin, over-rendered, wax figure, full color, glossy 3D render, painterly oil, western superhero anatomy, cute chibi, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "hand-inked line, dry-brush breaks",
+      "shading": "screentone dots, crushed blacks",
+      "palette": "pure black, screentone gray, paper white",
+      "composition": "restricted views, inserts, page-turn reveals",
+      "texture": "",
+      "character_rendering": "semi-realistic faces, restrained acting",
+      "background_density": "dense suspense interiors, sparse shock space",
+      "negative_style": "color accents, warm glow, 3D render, photorealistic, glossy skin, chibi, generated text, watermark"
+    }
   },
   "cinematic_dark_fantasy": {
     "display_name": "Cinematic dark fantasy comic",
@@ -30,8 +39,17 @@
     "panel_density": "4-6 panels per page, splash panels for power or revelation",
     "gutter": "medium gutters",
     "lettering": "classic comic bubbles, square narration boxes, bold SFX",
-    "prompt_anchor": "cinematic dark fantasy comic panel, limited desaturated palette, clean contour line, dramatic shadows, readable props and architecture",
-    "negative_prompt": "bright cheerful palette, photorealistic 3D render, inconsistent costume, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "inked contours, textured brush edges",
+      "shading": "graphic shadow blocks, atmospheric shadow",
+      "palette": "muted crimson, cold blue, bone white",
+      "composition": "dramatic silhouettes, low angles, restrained glow",
+      "texture": "",
+      "character_rendering": "semi-realistic heroic proportions",
+      "background_density": "readable architecture and props",
+      "negative_style": "anime cel, smooth gradient, glowing beam, photorealistic 3D, generated text, watermark"
+    }
   },
   "vertical_color_webtoon": {
     "display_name": "Vertical color webtoon",
@@ -47,8 +65,17 @@
     "panel_density": "single panels separated by scroll rhythm",
     "gutter": "vertical whitespace used for timing",
     "lettering": "rounded speech bubbles, light captions, readable mobile text space",
-    "prompt_anchor": "vertical color webtoon panel, clean digital line art, soft cel shading, expressive characters, mobile-friendly composition",
-    "negative_prompt": "black-and-white screentone, gritty horror ink, western superhero style, generated text, watermark"
+    "style_contract": {
+      "medium": "webtoon",
+      "line": "clean digital line art",
+      "shading": "soft cel shading, gentle gradients",
+      "palette": "clear character colors, emotional lighting",
+      "composition": "vertical reveals, close-ups, scroll pauses",
+      "texture": "",
+      "character_rendering": "stylized attractive faces",
+      "background_density": "moderate, simplified for emotion",
+      "negative_style": "screentone, gritty horror ink, superhero anatomy, generated text, watermark"
+    }
   },
   "literary_watercolor": {
     "display_name": "Literary watercolor comic",
@@ -64,8 +91,17 @@
     "panel_density": "3-5 panels per page, occasional full-width silent panels",
     "gutter": "wide airy gutters",
     "lettering": "minimal captions, quiet speech bubbles, no loud SFX unless story requires",
-    "prompt_anchor": "literary watercolor comic panel, delicate loose ink line, transparent muted watercolor wash, symbolic composition, quiet negative space",
-    "negative_prompt": "glossy anime, 3D render, neon colors, heavy superhero inks, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "delicate loose ink line",
+      "shading": "transparent wash, paper-white light",
+      "palette": "muted earth, pale blue, warm paper",
+      "composition": "quiet frames, symbols, negative space",
+      "texture": "aged watercolor paper",
+      "character_rendering": "plain semi-realistic faces",
+      "background_density": "selective atmospheric detail",
+      "negative_style": "cute webtoon, glossy anime, glow source, 3D render, neon color, generated text, watermark"
+    }
   },
   "warm_handdrawn_animation": {
     "display_name": "Warm hand-drawn animation",
@@ -83,42 +119,97 @@
     "panel_density": "3-6 panels per page, open breathing room for quiet emotion and environmental charm",
     "gutter": "clean airy white gutters",
     "lettering": "simple rounded speech bubbles, minimal captions, gentle SFX only when needed",
-    "prompt_anchor": "warm hand-drawn animated film comic panel, soft cel-shaded character, hand-painted sunlit background, cozy everyday interior, large window with blue sky and puffy clouds, leafy greenery, warm wooden floor, gentle natural daylight, rounded organic line art, painterly background texture, whimsical childhood wonder, calm domestic atmosphere, believable object layout, meaningful household props, clear window geometry, consistent sunlight direction, clean readable silhouettes, soft simplified texture, no glossy digital look",
-    "negative_prompt": "photorealistic, 3D render, CGI, glossy plastic skin, airbrushed, hyperrealistic, neon cyberpunk, gritty horror shadows, harsh noir contrast, over-rendered digital painting, flat vector icon style, unreadable composition, random unrelated objects, impossible objects, warped furniture, inconsistent perspective, inconsistent light direction, nonsensical props, fused objects, broken symmetry, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "soft pencil animation line",
+      "shading": "soft cel shading, natural warm light",
+      "palette": "warm creams, soft greens, sky blue",
+      "composition": "child-height views, domestic wides, gentle close-ups",
+      "texture": "hand-painted background texture",
+      "character_rendering": "rounded expressive faces",
+      "background_density": "calm lived-in rooms",
+      "negative_style": "photorealistic, 3D render, CGI, digital glow, glossy skin, gritty shadows, generated text, watermark"
+    }
+  },
+  "ghibli_style_animation": {
+    "display_name": "Ghibli-style animation",
+    "format": "manga_page",
+    "reading_order": "ltr",
+    "color_mode": "full color",
+    "texture_family": "hand_painted_animation",
+    "texture_description": "Ghibli-style hand-drawn animation feel for quiet suspense: fine pencil line, muted cel shading, dim interiors, painted wood, restrained faces, and a small warm practical light.",
+    "line": "fine pencil ink with organic contours",
+    "shading": "muted cel shading with soft ambient shadow",
+    "palette": "deep charcoal, warm brown, dim amber, muted cream",
+    "camera_language": "quiet interior suspense, medium shots, restrained close-ups, warm light slits, grounded eye-level staging",
+    "background_detail": "painted wooden rooms, old doors, floorboards, soft wall texture, sparse lived-in objects",
+    "character_exaggeration": "plain serious faces, natural posture, restrained emotion",
+    "panel_density": "3-6 panels per page with room for atmosphere and quiet action",
+    "gutter": "clean airy gutters",
+    "lettering": "simple rounded bubbles, minimal captions, no loud SFX",
+    "style_contract": {
+      "medium": "スタジオジブリ cinematic film still",
+      "line": "fine pencil ink, organic contours",
+      "shading": "muted cel shading, cinematic shadows",
+      "palette": "charcoal, warm brown, dim amber",
+      "composition": "cinematic interior suspense, eye-level",
+      "texture": "painted wood, soft walls",
+      "character_rendering": "plain serious faces",
+      "background_density": "wooden room, sparse props",
+      "negative_style": "text, watermark"
+    }
   },
   "comedy_chibi_slice": {
-    "display_name": "Comedy chibi slice-of-life",
-    "format": "manga_page",
+    "display_name": "Chibi gag illustration",
+    "format": "single_panel",
     "reading_order": "ltr",
     "color_mode": "limited palette",
     "line": "bold clean rounded line",
     "shading": "flat cel shading",
     "palette": "bright but controlled character colors",
-    "camera_language": "clear staging, reaction timing, punchline reveals",
-    "background_detail": "minimal, simple props and expression marks",
+    "camera_language": "clear staging and reaction timing",
+    "background_detail": "minimal, simple props, no balloons",
     "character_exaggeration": "chibi and super-deformed expressions for jokes",
-    "panel_density": "4-8 panels per page depending on gag timing",
+    "panel_density": "single silent image",
     "gutter": "clean regular gutters",
-    "lettering": "rounded speech bubbles, playful SFX",
-    "prompt_anchor": "comedy chibi manga panel, bold clean rounded line, flat cel shading, simple readable staging, exaggerated expressions",
-    "negative_prompt": "horror realism, gritty shadows, photorealism, complex painterly background, generated text, watermark"
+    "lettering": "no lettering or speech bubbles",
+    "style_contract": {
+      "medium": "chibi_illustration",
+      "line": "bold clean rounded line",
+      "shading": "flat cel shading",
+      "palette": "bright candy accents, clean flats",
+      "composition": "silent gag pose, simple staging",
+      "texture": "",
+      "character_rendering": "two-head chibi, huge faces",
+      "background_density": "tiny props, no balloons",
+      "negative_style": "speech bubble, captions, realistic anatomy, tall body, horror realism, gritty shadows, photorealism, painterly backgrounds, text, watermark"
+    }
   },
   "noir_detective": {
-    "display_name": "Noir detective comic",
+    "display_name": "Hardboiled noir detective comic",
     "format": "western_comic",
     "reading_order": "ltr",
     "color_mode": "black-and-white",
-    "line": "heavy ink line and sharp silhouettes",
-    "shading": "deep blacks, venetian-blind shadows, high-contrast lighting",
-    "palette": "monochrome",
-    "camera_language": "low angles, oblique framing, smoke, reflections, close-up clues",
+    "line": "bold brush ink and angular silhouettes",
+    "shading": "chiaroscuro blacks, venetian-blind shadows, hard rim light",
+    "palette": "black, white, smoky gray",
+    "camera_language": "dutch angles, oblique framing, smoke, reflections, close-up clues",
     "background_detail": "dense urban interiors and street details",
     "character_exaggeration": "semi-realistic with angular faces",
     "panel_density": "5-7 panels per page, heavy use of clue inserts",
     "gutter": "medium black or white gutters",
     "lettering": "square narration boxes, terse speech bubbles, restrained SFX",
-    "prompt_anchor": "black-and-white noir detective comic panel, hand-drawn ink line art, heavy ink silhouettes, venetian-blind shadows, rough crosshatching, visible brush strokes, high contrast urban mood, natural paper texture",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art smooth shading, bloom lighting, CGI, uncanny valley, perfect skin, over-rendered, wax figure, bright colors, cute anime, watercolor wash, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "bold brush ink, angular silhouettes",
+      "shading": "chiaroscuro blacks, venetian-blind shadows",
+      "palette": "black, white, smoky gray",
+      "composition": "dutch angles, cast shadows, clue closeups",
+      "texture": "",
+      "character_rendering": "semi-realistic angular faces",
+      "background_density": "dense urban interiors",
+      "negative_style": "3D render, photorealistic, glossy skin, bright colors, cute anime, generated text, watermark"
+    }
   },
   "western_horror_bw": {
     "display_name": "Western black-and-white horror comic",
@@ -136,8 +227,17 @@
     "panel_density": "4-7 panels per normal page, 1-2 for major reveals, half-page splashes for key horror beats",
     "gutter": "narrow black gutters for immersion, occasional white gutters for time jumps",
     "lettering": "jagged narration boxes, rough-edged speech bubbles, scratchy horror SFX, hand-lettered feel",
-    "prompt_anchor": "black-and-white western horror comic panel, rough organic ink line art, heavy crosshatching, irregular halftone dots, deep crushed blacks, dry brush texture, stark chiaroscuro, hand-drawn comic style, visible pen strokes, Lovecraftian horror aesthetic, no smooth rendering, no digital polish",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art smooth shading, bloom lighting, CGI, uncanny valley, perfect skin, over-rendered, wax figure, soft gradient, photorealism, beauty portrait, soft focus, bokeh, depth of field, anime, cute, clean vector art, rendered 3D look, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "rough variable ink, dry-brush edges",
+      "shading": "heavy crosshatching, crushed blacks",
+      "palette": "black ink on white paper",
+      "composition": "dread wides, claustrophobic close-ups, low angles",
+      "texture": "brush ink on bristol",
+      "character_rendering": "semi-realistic terror, no glamour",
+      "background_density": "dense texture, clear focal hierarchy",
+      "negative_style": "3D render, photorealistic, glossy skin, smooth gradient, cute anime, generated text, watermark"
+    }
   },
   "ec_comics_horror": {
     "display_name": "EC Comics 1950s horror",
@@ -155,8 +255,17 @@
     "panel_density": "5-8 panels per page, tight grids, shock reveals often use border-breaking composition",
     "gutter": "thin white gutters, occasionally broken for dramatic effect",
     "lettering": "classic American comic lettering, bold emphasis, scratchy horror title cards",
-    "prompt_anchor": "1950s EC Comics horror panel, hand-drawn ink on aged newsprint, dense parallel hatching, dramatic chiaroscuro, solid black shapes, precise contour lines, vintage American comic, visible paper grain, no digital smooth look",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, bloom lighting, CGI, clean vector, modern anime, screentone dots, manga style, rendered 3D text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "precise ink, controlled hatching",
+      "shading": "dense hatching, solid blacks",
+      "palette": "black ink, aged newsprint",
+      "composition": "theatrical staging, shock close-ups",
+      "texture": "1950s horror newsprint",
+      "character_rendering": "caricatured horror reactions",
+      "background_density": "dense gothic detail",
+      "negative_style": "3D render, photorealistic, glossy skin, clean vector, manga screentone, generated text, watermark"
+    }
   },
   "gekiga_black_ink": {
     "display_name": "Gekiga dark ink",
@@ -174,8 +283,17 @@
     "panel_density": "4-7 panels per page, irregular sizes, no decorative layouts",
     "gutter": "narrow white gutters, functional and unadorned",
     "lettering": "minimal, functional, hand-lettered feel, small sparse SFX",
-    "prompt_anchor": "gekiga manga panel, scratchy urgent G-pen ink line, uneven hand pressure, dense messy crosshatching, heavy solid blacks, gritty documentary realism, raw unfiltered texture, no clean polish, no digital smoothness",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, clean vector line, cute anime, bishonen, sparkle, screentone, smooth gradient, polished manga, shoujo, josei, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "old gekiga G-pen, rough hatching",
+      "shading": "crosshatching, heavy blacks",
+      "palette": "stark black and white",
+      "composition": "static tension, heavy negative space",
+      "texture": "raw 1960s gekiga ink",
+      "character_rendering": "tired adult faces, no glamour",
+      "background_density": "gritty lived-in surfaces",
+      "negative_style": "3D render, photorealistic, glossy skin, cute anime, polished manga, generated text, watermark"
+    }
   },
   "scratchboard_horror": {
     "display_name": "Scratchboard / woodcut horror",
@@ -193,8 +311,17 @@
     "panel_density": "3-5 panels per page, each panel reads like a woodblock print",
     "gutter": "thick black gutters merging with panel blacks",
     "lettering": "carved-looking white lettering on black, or minimal captions",
-    "prompt_anchor": "scratchboard woodcut horror comic panel, white lines scratched from solid black, negative-space drawing, carved texture, stark black and white, carved hatching, monumental and ancient feel, no gray tones",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, gray wash, soft gradient, standard black-on-white drawing, cute style, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "white marks carved from black",
+      "shading": "scratch hatching, stipple texture",
+      "palette": "solid black ground, white marks",
+      "composition": "monumental silhouettes, negative-space reveals",
+      "texture": "scratchboard, carved black surface",
+      "character_rendering": "gaunt angular faces",
+      "background_density": "dense carved patterns",
+      "negative_style": "3D render, photorealistic, glossy skin, gray wash, soft gradient, generated text, watermark"
+    }
   },
   "ink_wash_horror": {
     "display_name": "Ink wash / sumi-e horror",
@@ -212,8 +339,17 @@
     "panel_density": "3-5 panels per page, open spacious layouts, wash bleeds across panel borders",
     "gutter": "wide gutters, sometimes washed into, panels float on page",
     "lettering": "brush-lettered captions, minimal speech, poetic placement",
-    "prompt_anchor": "sumi-e ink wash horror comic panel, wet brush bleeding ink, water bloom effects, atmospheric gray washes, fog and shadow, ink stains, Chinese Japanese ink painting texture, diluted ink gradients, tea-stain paper, haunted atmosphere, minimal line work",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, clean sharp line, solid flat color, cel shading, screentone, digital gradient, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "wet brush line, bleeding edges",
+      "shading": "sumi-e wash, ink blooms",
+      "palette": "paper white, ink gray, solid black",
+      "composition": "foggy wides, dissolving silhouettes",
+      "texture": "wet ink wash paper",
+      "character_rendering": "minimal strokes, expressive posture",
+      "background_density": "selective atmospheric detail",
+      "negative_style": "3D render, photorealistic, glossy skin, clean vector, cel shading, generated text, watermark"
+    }
   },
   "underground_comix": {
     "display_name": "Underground comix / DIY zine",
@@ -231,8 +367,17 @@
     "panel_density": "dense irregular grids, 6-9 panels per page, panels crammed with detail",
     "gutter": "hand-drawn uneven gutters, sometimes absent, panels crash into each other",
     "lettering": "hand-lettered, cramped, obsessive, full of personality, integrated into the art",
-    "prompt_anchor": "underground comix panel, DIY zine aesthetic, scratchy rapidograph pen line, xerox photocopy texture, visible dot gain, messy obsessive crosshatching, anti-professional raw energy, cheap paper feel, print degradation, hand-lettered feel",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, clean polished line, professional vector, screentone, modern manga, superhero comic, rendered 3D, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "scratchy uneven ballpoint line",
+      "shading": "messy crosshatching, xerox grain",
+      "palette": "high-contrast black and white",
+      "composition": "flat confrontational framing",
+      "texture": "DIY zine photocopy",
+      "character_rendering": "grotesque unflattering faces",
+      "background_density": "cramped obsessive interiors",
+      "negative_style": "3D render, photorealistic, glossy skin, clean vector, polished comic, generated text, watermark"
+    }
   },
   "charcoal_horror": {
     "display_name": "Charcoal / conte crayon horror",
@@ -250,8 +395,17 @@
     "panel_density": "3-4 panels per page, open compositions, smudge bleeds across panel edges",
     "gutter": "wide, sometimes invaded by charcoal smudge",
     "lettering": "minimal, soft pencil lettering, whisper-quiet captions",
-    "prompt_anchor": "charcoal conte crayon horror comic panel, finger-smudged atmospheric blacks, visible paper tooth texture, eraser highlights, soft organic edges, handmade tactile feel, haunted dreamlike atmosphere, no hard ink lines, no digital smoothness",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, hard ink contour, clean sharp line, cel shading, screentone, solid flat black, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "soft charcoal edges",
+      "shading": "smudged charcoal, paper tooth",
+      "palette": "charcoal black, smudged gray",
+      "composition": "soft atmosphere, emerging figures",
+      "texture": "charcoal on textured paper",
+      "character_rendering": "ghostly soft faces",
+      "background_density": "suggested atmospheric space",
+      "negative_style": "3D render, photorealistic, glossy skin, hard ink contour, cel shading, generated text, watermark"
+    }
   },
   "silver_age_american": {
     "display_name": "Silver / Bronze Age American mainstream",
@@ -269,8 +423,17 @@
     "panel_density": "5-7 panels per page, clean varied layouts, occasional splash for drama",
     "gutter": "clean regular white gutters",
     "lettering": "professional comic book lettering, bold emphasis, clean speech bubbles, dynamic SFX",
-    "prompt_anchor": "Silver Age American comic panel, crisp professional brush inking, clean contour lines, controlled line weight, dynamic staging, Zip-a-Tone screentone, professional polish, printed comic page, readable clarity",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, sloppy rough line, underground comix, Japanese manga style, European ligne claire, cut-out vector, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "crisp brush ink, clean contours",
+      "shading": "professional hatching, solid shadows",
+      "palette": "clean black ink on white",
+      "composition": "dynamic angles, clear staging",
+      "texture": "1960s mainstream comic ink",
+      "character_rendering": "classic heroic proportions",
+      "background_density": "moderate clean perspective",
+      "negative_style": "3D render, photorealistic, glossy skin, sloppy line, manga style, generated text, watermark"
+    }
   },
   "ligne_claire_noir": {
     "display_name": "Ligne claire noir",
@@ -288,8 +451,17 @@
     "panel_density": "4-6 panels per page, clean grid, precise borders",
     "gutter": "clean uniform white gutters, architecturally precise",
     "lettering": "clean typographic lettering, precise bubble placement, no handmade roughness",
-    "prompt_anchor": "ligne claire noir horror comic panel, clean uniform ink line, consistent line weight, solid flat blacks only, no hatching no gradient, precise geometric composition, unsettling clean aesthetic, graphic clarity, pure black and white shapes",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, hatching, crosshatching, screentone, rough brush line, gradient shading, gray tones, sketchy line, manga style, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "uniform clear ink line",
+      "shading": "flat black shapes only",
+      "palette": "pure black and white",
+      "composition": "geometric framing, architectural clarity",
+      "texture": "clean clear-line horror",
+      "character_rendering": "simplified stylized faces",
+      "background_density": "precise uncluttered backgrounds",
+      "negative_style": "3D render, photorealistic, glossy skin, hatching, screentone, sketchy line, generated text, watermark"
+    }
   },
   "pencil_graphite": {
     "display_name": "Graphite pencil horror",
@@ -307,8 +479,17 @@
     "panel_density": "3-5 panels per page, airy spacious layouts",
     "gutter": "soft pencil-drawn gutters, sometimes dissolving",
     "lettering": "delicate pencil lettering, small quiet captions, no loud SFX",
-    "prompt_anchor": "graphite pencil horror comic panel, soft pencil strokes, visible graphite grain, delicate shading, eraser marks, textured drawing paper, smudged shadows, intimate fragile quality, handmade sketch feel, no ink lines, no digital smoothness",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, hard ink line, solid black, screentone, cel shading, clean digital line, sharp contrast, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "soft graphite line",
+      "shading": "subtle pencil shading",
+      "palette": "graphite gray, paper white",
+      "composition": "intimate quiet observation",
+      "texture": "graphite on textured paper",
+      "character_rendering": "fragile haunted faces",
+      "background_density": "suggested soft-focus space",
+      "negative_style": "3D render, photorealistic, glossy skin, hard ink line, cel shading, generated text, watermark"
+    }
   },
   "drypoint_etching": {
     "display_name": "Drypoint etching / intaglio horror",
@@ -326,8 +507,17 @@
     "panel_density": "3-5 panels per page, each reads like a standalone etching",
     "gutter": "thick decorative gutters, sometimes integrated with illustration",
     "lettering": "engraved-style lettering, formal captions, etched serif text",
-    "prompt_anchor": "drypoint etching horror comic panel, copper plate intaglio texture, burr-rich needle line, ink trapped in grooves, plate tone, velvety blacks, embossed paper, 19th century bookplate aesthetic, intricate engraved detail, Gothic horror print",
-    "negative_prompt": "smooth plastic skin, airbrushed, 3D render, photorealistic, glossy, digital art, clean brush line, screentone, cel shading, modern digital print, flat black fill, watermark, generated text"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "burr-rich etched needle line",
+      "shading": "etched crosshatching, plate tone",
+      "palette": "etching black, warm gray",
+      "composition": "formal engraved framing",
+      "texture": "drypoint intaglio print",
+      "character_rendering": "gaunt sharp features",
+      "background_density": "intricate etched detail",
+      "negative_style": "3D render, photorealistic, glossy skin, brush line, cel shading, generated text, watermark"
+    }
   },
   "quiet_literary_manga": {
     "display_name": "Quiet literary manga",
@@ -345,8 +535,17 @@
     "panel_density": "3-6 panels per page, silence and pauses get space",
     "gutter": "clean white gutters, airy when emotion needs room",
     "lettering": "small clean speech bubbles, sparse captions, minimal SFX",
-    "prompt_anchor": "quiet literary manga panel, delicate hand-drawn ink line, restrained screentone, naturalistic faces, ordinary lived-in setting, subtle body language, poetic negative space, calm readable composition, no glossy digital look",
-    "negative_prompt": "action speed lines, chibi, exaggerated comedy, horror gore, superhero anatomy, photorealistic, 3D render, glossy digital art, neon colors, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "thin controlled handmade line",
+      "shading": "light screentone, restrained blacks",
+      "palette": "black, soft gray, paper white",
+      "composition": "quiet shots, profile pauses, object inserts",
+      "texture": "reserved literary manga",
+      "character_rendering": "naturalistic subtle expressions",
+      "background_density": "ordinary rooms, selective props",
+      "negative_style": "speed lines, chibi, horror gore, superhero anatomy, 3D render, generated text, watermark"
+    }
   },
   "romance_shoujo": {
     "display_name": "Romance shoujo manga",
@@ -364,8 +563,17 @@
     "panel_density": "4-7 panels per page, airy emotional pauses and borderless moments",
     "gutter": "soft open gutters, occasional borderless emotional panels",
     "lettering": "delicate speech bubbles, soft thought captions, gentle SFX",
-    "prompt_anchor": "romance shoujo manga panel, elegant fine ink line, soft screentone, expressive eyes, graceful hair detail, emotional close-up language, delicate floral or light texture accents, airy romantic composition, no digital gloss",
-    "negative_prompt": "horror gore, gritty gekiga, muscular superhero anatomy, chibi gag style, photorealistic, 3D render, glossy digital art, harsh noir shadows, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "fine elegant ink line",
+      "shading": "soft screentone, light sparkle",
+      "palette": "black, pale gray, paper white",
+      "composition": "emotional close-ups, hand inserts",
+      "texture": "romantic shoujo screentone",
+      "character_rendering": "large expressive eyes",
+      "background_density": "decorative motifs kept subordinate",
+      "negative_style": "horror gore, gritty gekiga, superhero anatomy, chibi gag, 3D render, generated text, watermark"
+    }
   },
   "dynamic_shonen_action": {
     "display_name": "Dynamic shonen action manga",
@@ -383,8 +591,17 @@
     "panel_density": "5-9 panels per page for action chains, splash panels for major attacks or breakthroughs",
     "gutter": "sharp regular gutters, occasional broken borders for impact",
     "lettering": "bold action SFX, clean bubbles, punchy captions",
-    "prompt_anchor": "dynamic shonen action manga panel, bold hand-drawn ink line, energetic speed lines, sharp impact framing, readable athletic body mechanics, strong silhouettes, clear cause and effect motion, high-energy screentone, no glossy digital look",
-    "negative_prompt": "static pose, unreadable anatomy, random motion blur, photorealistic, 3D render, glossy digital art, soft romance sparkle, chibi, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "bold ink, sharp motion accents",
+      "shading": "screentone, speed lines, impact bursts",
+      "palette": "energetic black and white",
+      "composition": "diagonal motion, impact inserts",
+      "texture": "high-energy shonen ink",
+      "character_rendering": "athletic stylized anatomy",
+      "background_density": "simplified but spatially clear",
+      "negative_style": "static pose, unreadable anatomy, random blur, photorealistic, 3D render, generated text, watermark"
+    }
   },
   "clean_slice_of_life_manga": {
     "display_name": "Clean slice-of-life manga",
@@ -402,8 +619,17 @@
     "panel_density": "4-7 panels per page, clear conversational rhythm",
     "gutter": "regular white gutters",
     "lettering": "clean rounded bubbles, small gentle SFX",
-    "prompt_anchor": "clean slice-of-life manga panel, clear hand-drawn line art, light screentone, believable everyday setting, warm grounded expressions, readable staging, small meaningful gestures, calm natural composition",
-    "negative_prompt": "horror shadows, gritty crosshatching, extreme action speed lines, photorealistic, 3D render, glossy digital art, overdecorated fantasy costume, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "clean medium-thin manga line",
+      "shading": "light screentone, soft shadows",
+      "palette": "black, light gray, paper white",
+      "composition": "eye-level staging, reaction timing",
+      "texture": "clean everyday manga",
+      "character_rendering": "grounded warm faces",
+      "background_density": "moderate daily-life props",
+      "negative_style": "horror shadows, gritty hatching, action speed lines, 3D render, generated text, watermark"
+    }
   },
   "color_european_bd": {
     "display_name": "Color European bande dessinee",
@@ -421,8 +647,17 @@
     "panel_density": "4-7 panels per page, clean grids and elegant wide panels",
     "gutter": "clean regular white gutters",
     "lettering": "neat European album-style bubbles and captions",
-    "prompt_anchor": "color European bande dessinee comic panel, clean clear-line drawing, precise readable architecture, flat-to-soft color, elegant page composition, organized rich background detail, expressive but grounded characters, classic Franco-Belgian album clarity",
-    "negative_prompt": "gritty horror ink, heavy crosshatching, manga screentone, photorealistic, 3D render, glossy digital art, muddy colors, unreadable clutter, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "clean clear contour line",
+      "shading": "flat color, subtle shadow",
+      "palette": "clear natural colors",
+      "composition": "precise wides, clean staging",
+      "texture": "Franco-Belgian clear color",
+      "character_rendering": "stylized expressive faces",
+      "background_density": "rich organized settings",
+      "negative_style": "gritty horror ink, manga screentone, photorealistic, 3D render, muddy colors, generated text, watermark"
+    }
   },
   "storybook_children": {
     "display_name": "Children's storybook comic",
@@ -440,8 +675,17 @@
     "panel_density": "2-5 panels per page, large readable panels",
     "gutter": "wide friendly gutters",
     "lettering": "large rounded speech bubbles, simple captions, playful but readable SFX",
-    "prompt_anchor": "children's storybook comic panel, soft rounded hand-drawn line, warm bright watercolor gouache color, friendly expressive characters, clear simple staging, cozy inviting environment, readable shapes, gentle light, no scary atmosphere",
-    "negative_prompt": "horror, gore, grimdark, noir shadows, photorealistic, 3D render, glossy plastic, cluttered detail, tiny unreadable props, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "soft rounded pencil-ink line",
+      "shading": "gentle watercolor or gouache",
+      "palette": "warm brights, cozy neutrals",
+      "composition": "child-height views, friendly staging",
+      "texture": "gentle storybook comic",
+      "character_rendering": "rounded appealing expressions",
+      "background_density": "uncluttered inviting spaces",
+      "negative_style": "horror, gore, grimdark, photorealistic, 3D render, clutter, generated text, watermark"
+    }
   },
   "historical_realist_comic": {
     "display_name": "Historical realist comic",
@@ -459,8 +703,17 @@
     "panel_density": "4-7 panels per page, clear chronology and geography",
     "gutter": "clean functional gutters",
     "lettering": "plain readable bubbles, restrained narration boxes",
-    "prompt_anchor": "historical realist comic panel, controlled hand-drawn ink line, muted period color, accurate historical clothing and architecture, documentary clarity, restrained acting, believable props, consistent perspective and light, no glossy digital look",
-    "negative_prompt": "fantasy armor unless source requires it, modern clothes, anachronistic props, superhero anatomy, anime chibi, photorealistic, 3D render, glossy digital art, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "controlled realistic ink line",
+      "shading": "naturalistic muted shadow",
+      "palette": "muted earth tones, sepia, slate",
+      "composition": "documentary wides, precise interiors",
+      "texture": "grounded historical comic",
+      "character_rendering": "semi-realistic restrained faces",
+      "background_density": "accurate period details",
+      "negative_style": "fantasy armor, modern clothes, anachronistic props, superhero anatomy, 3D render, generated text, watermark"
+    }
   },
   "cyberpunk_neon_comic": {
     "display_name": "Cyberpunk neon comic",
@@ -478,8 +731,17 @@
     "panel_density": "4-7 panels per page, dense establishing shots balanced by clean close-ups",
     "gutter": "dark gutters or clean white gutters depending on page tone",
     "lettering": "clean futuristic bubbles, data captions, restrained glitch SFX",
-    "prompt_anchor": "cyberpunk neon comic panel, sharp hand-drawn line art, saturated neon rim light, rainy reflective city, dense but organized futuristic signage and cables, readable techwear silhouettes, high-contrast color, cinematic urban composition",
-    "negative_prompt": "medieval fantasy, rural pastoral setting, soft watercolor, photorealistic, 3D render, glossy plastic skin, unreadable neon clutter, random fake text, generated text, watermark"
+    "style_contract": {
+      "medium": "western_comic",
+      "line": "sharp clean tech line",
+      "shading": "neon rim light, wet reflections",
+      "palette": "cyan, magenta, acid green",
+      "composition": "low urban angles, screen inserts",
+      "texture": "neon city comic",
+      "character_rendering": "semi-realistic techwear silhouettes",
+      "background_density": "dense organized city layers",
+      "negative_style": "medieval fantasy, pastoral setting, soft watercolor, photorealistic, 3D render, generated text, watermark"
+    }
   },
   "wuxia_ink_color": {
     "display_name": "Wuxia ink color comic",
@@ -497,8 +759,17 @@
     "panel_density": "3-6 panels per page, room for movement and atmosphere",
     "gutter": "wide white or paper-tone gutters, occasional ink bleed",
     "lettering": "clean bubbles with restrained brush-style captions",
-    "prompt_anchor": "wuxia ink color comic panel, expressive Chinese brush line, limited ink wash and mineral color, flowing robes, readable martial posture, misty landscape negative space, elegant blade motion, poetic composition, hand-painted paper texture",
-    "negative_prompt": "modern streetwear, western superhero armor, neon cyberpunk, photorealistic, 3D render, glossy digital art, cluttered random ornaments, unreadable action, generated text, watermark"
+    "style_contract": {
+      "medium": "manga_page",
+      "line": "expressive calligraphic brush line",
+      "shading": "ink wash, mineral color",
+      "palette": "ink black, mist gray, jade",
+      "composition": "wide mountains, flowing robes, blade inserts",
+      "texture": "wuxia brush-ink color",
+      "character_rendering": "elegant martial posture",
+      "background_density": "selective architecture and mist",
+      "negative_style": "modern streetwear, superhero armor, neon cyberpunk, photorealistic, 3D render, generated text, watermark"
+    }
   },
   "romantasy_court_webtoon": {
     "display_name": "Romantasy court webtoon",
@@ -516,7 +787,16 @@
     "panel_density": "vertical panels separated by scroll timing, large emotional beats",
     "gutter": "vertical whitespace for suspense and romantic pauses",
     "lettering": "mobile-readable rounded bubbles, elegant captions, light magic SFX",
-    "prompt_anchor": "romantic fantasy court webtoon panel, clean polished color line art, elegant ornate costumes, jewel-tone palette, palace interior detail, soft cel shading, luminous romantic lighting, expressive eyes and hands, vertical mobile-friendly composition",
-    "negative_prompt": "gritty horror, muddy colors, plain modern clothes, superhero anatomy, photorealistic, 3D render, glossy plastic skin, unreadable ornament clutter, generated text, watermark"
+    "style_contract": {
+      "medium": "webtoon",
+      "line": "clean polished webtoon line",
+      "shading": "soft cel shading, controlled sparkle",
+      "palette": "jewel tones, ivory, rose",
+      "composition": "vertical reveals, romantic close-ups",
+      "texture": "polished court webtoon",
+      "character_rendering": "elegant attractive faces",
+      "background_density": "ornate organized palace rooms",
+      "negative_style": "gritty horror, muddy colors, modern clothes, superhero anatomy, 3D render, generated text, watermark"
+    }
   }
 }

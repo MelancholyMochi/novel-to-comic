@@ -15,14 +15,19 @@ import time
 import uuid
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from approval_gates import gate_is_approved
 
 
 DEFAULT_TEXT_NEGATIVE_PROMPT = (
     "no text, no letters, no captions, no speech bubbles, no sound effects, "
     "no signs, no watermark"
 )
+MAX_UNAPPROVED_REAL_RENDER_JOBS = 3
+STYLE_PRESETS_PATH = Path(__file__).resolve().parents[1] / "assets" / "style_presets.json"
 
 
 def canonical_json(data: dict[str, Any]) -> bytes:
@@ -58,12 +63,183 @@ def append_unique_csv(parts: list[str]) -> str:
     return ", ".join(tokens)
 
 
-def default_negative_prompt(value: Any) -> str:
-    return append_unique_csv([str(value or ""), DEFAULT_TEXT_NEGATIVE_PROMPT])
+def load_style_presets() -> dict[str, Any]:
+    if not STYLE_PRESETS_PATH.exists():
+        return {}
+    try:
+        presets = json.loads(STYLE_PRESETS_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+    return presets if isinstance(presets, dict) else {}
 
 
-def default_render_prompt(value: Any) -> str:
+def text_contains(haystack: str, needle: str) -> bool:
+    return needle.strip().casefold() in haystack.casefold()
+
+
+def append_unique_lines(parts: list[str]) -> str:
+    seen: set[str] = set()
+    lines: list[str] = []
+    for part in parts:
+        cleaned = str(part or "").strip()
+        key = cleaned.casefold()
+        if cleaned and key not in seen:
+            seen.add(key)
+            lines.append(cleaned)
+    return "\n".join(lines)
+
+
+def append_unique_value(values: list[str], value: str) -> None:
+    cleaned = str(value or "").strip()
+    if cleaned and cleaned.casefold() not in {item.casefold() for item in values}:
+        values.append(cleaned)
+
+
+def storyboard_style_ids(storyboard: dict[str, Any], panel: dict[str, Any]) -> list[str]:
+    ids: list[str] = []
+    project = storyboard.get("project")
+    if isinstance(project, dict):
+        style_bible_id = str(project.get("style_bible_id") or "").strip()
+        if style_bible_id:
+            ids.append(style_bible_id)
+    for anchor in panel.get("style_anchors", []) or []:
+        anchor_text = str(anchor or "").strip()
+        if anchor_text:
+            ids.append(anchor_text)
+    return ids
+
+
+def storyboard_global_style(storyboard: dict[str, Any]) -> dict[str, Any]:
+    style = storyboard.get("global_style")
+    return style if isinstance(style, dict) else {}
+
+
+def panel_content_prompt(panel: dict[str, Any]) -> str:
+    for key in ("content_prompt", "prompt"):
+        value = str(panel.get(key) or "").strip()
+        if value:
+            return value
+    return ""
+
+
+def panel_style_prompt(panel: dict[str, Any]) -> str:
+    return str(panel.get("style_prompt") or "").strip()
+
+
+def brief_style_value(value: Any, *, max_clauses: int = 3, max_words: int = 16) -> str:
+    text = str(value or "").strip().strip(".")
+    if not text:
+        return ""
+    clauses = [part.strip().strip(".") for part in text.replace(";", ",").split(",") if part.strip()]
+    if clauses:
+        text = ", ".join(clauses[:max_clauses])
+    words = text.split()
+    if len(words) <= max_words:
+        return text
+    return " ".join(words[:max_words]).rstrip(",")
+
+
+def style_contract_prompt(style: dict[str, Any]) -> str:
+    contract = style.get("style_contract")
+    if not isinstance(contract, dict):
+        return str(style.get("prompt_anchor") or "").strip()
+    display_name = str(style.get("display_name") or "").strip()
+    raw_medium = str(contract.get("medium") or "").strip()
+    medium = raw_medium
+    if display_name and (not medium or medium in {"manga_page", "western_comic", "webtoon", "storyboard"}):
+        medium = f"{display_name} ({medium})" if medium else display_name
+    values = {
+        "medium": brief_style_value(medium, max_clauses=1, max_words=8),
+        "line": brief_style_value(contract.get("line")),
+        "shading": brief_style_value(contract.get("shading")),
+        "palette": brief_style_value(contract.get("palette")),
+        "composition": brief_style_value(contract.get("composition")),
+    }
+    labels = [
+        ("medium", "Medium"),
+        ("line", "Line"),
+        ("shading", "Shading"),
+        ("palette", "Palette"),
+        ("composition", "Composition"),
+    ]
+    parts = ["Brief style contract:"]
+    for key, label in labels:
+        value = values[key]
+        if value:
+            parts.append(f"{label}: {value}.")
+    if len(parts) == 1:
+        return str(style.get("prompt_anchor") or "").strip()
+    return "\n".join(parts).strip()
+
+
+def style_contract_negative(style: dict[str, Any]) -> str:
+    contract = style.get("style_contract")
+    if isinstance(contract, dict) and contract.get("negative_style"):
+        negative = str(contract.get("negative_style") or "").strip()
+        parts = [part.strip() for part in negative.split(",") if part.strip()]
+        compact: list[str] = []
+        for part in parts:
+            lowered = part.lower()
+            if part not in compact and len(compact) < 6:
+                compact.append(part)
+            if lowered in {"generated text", "watermark"} and part not in compact:
+                compact.append(part)
+        for required in ("generated text", "watermark"):
+            if required in negative.lower() and required not in {part.lower() for part in compact}:
+                compact.append(required)
+        return ", ".join(compact)
+    return str(style.get("negative_prompt") or "").strip()
+
+
+def resolved_style_controls(
+    storyboard: dict[str, Any],
+    panel: dict[str, Any],
+    presets: dict[str, Any],
+) -> tuple[str, str, list[str]]:
+    positive_parts: list[str] = []
+    negative_parts: list[str] = []
+    resolved_anchors: list[str] = []
+
+    global_style = storyboard_global_style(storyboard)
+    if global_style:
+        contract_prompt = style_contract_prompt(global_style)
+        negative_prompt = style_contract_negative(global_style)
+        if contract_prompt:
+            append_unique_value(positive_parts, contract_prompt)
+            append_unique_value(resolved_anchors, contract_prompt)
+        if negative_prompt:
+            negative_parts.append(negative_prompt)
+
+    for style_id in storyboard_style_ids(storyboard, panel):
+        preset = presets.get(style_id)
+        if isinstance(preset, dict):
+            contract_prompt = style_contract_prompt(preset)
+            negative_prompt = style_contract_negative(preset)
+            if contract_prompt:
+                append_unique_value(positive_parts, contract_prompt)
+                append_unique_value(resolved_anchors, contract_prompt)
+            if negative_prompt:
+                negative_parts.append(negative_prompt)
+        elif "," in style_id or " " in style_id:
+            append_unique_value(positive_parts, style_id)
+            append_unique_value(resolved_anchors, style_id)
+
+    panel_style = panel_style_prompt(panel)
+    if panel_style:
+        append_unique_value(positive_parts, panel_style)
+        append_unique_value(resolved_anchors, panel_style)
+
+    return append_unique_lines(positive_parts), append_unique_csv(negative_parts), resolved_anchors
+
+
+def default_negative_prompt(value: Any, style_negative_prompt: str = "") -> str:
+    return append_unique_csv([str(value or ""), style_negative_prompt, DEFAULT_TEXT_NEGATIVE_PROMPT])
+
+
+def default_render_prompt(value: Any, style_prompt: str = "") -> str:
     prompt = str(value or "").strip()
+    if style_prompt and not text_contains(prompt, style_prompt):
+        prompt = append_unique_lines([style_prompt, prompt])
     if "no text" in prompt.lower() and "no watermark" in prompt.lower():
         return prompt
     return (
@@ -538,21 +714,38 @@ def approval_error(storyboard_path: Path, storyboard: dict[str, Any]) -> str:
     return ""
 
 
+def project_dir_for_storyboard(storyboard_path: Path) -> Path:
+    parent = storyboard_path.resolve().parent
+    if parent.name == "render_package" and parent.parent.name == "06_production":
+        return parent.parent.parent
+    if parent.name == "05_storyboard":
+        return parent.parent
+    return parent
+
+
 def panel_jobs(storyboard: dict[str, Any], output_dir: Path, fallback_reference: str = "") -> list[dict[str, Any]]:
     jobs: list[dict[str, Any]] = []
+    style_presets = load_style_presets()
     for page in storyboard.get("pages", []):
         for panel in page.get("panels", []):
             panel_id = panel.get("panel_id")
-            prompt = panel.get("prompt")
-            if not panel_id or not prompt:
+            content_prompt = panel_content_prompt(panel)
+            if not panel_id or not content_prompt:
                 continue
+            style_prompt, style_negative_prompt, resolved_style_anchors = resolved_style_controls(
+                storyboard,
+                panel,
+                style_presets,
+            )
             jobs.append(
                 {
                     "job_id": f"{panel_id}_v001",
                     "panel_id": panel_id,
                     "kind": "panel",
-                    "prompt": default_render_prompt(prompt),
-                    "negative_prompt": default_negative_prompt(panel.get("negative_prompt", "")),
+                    "prompt": default_render_prompt(content_prompt, style_prompt),
+                    "content_prompt": content_prompt,
+                    "style_prompt": style_prompt,
+                    "negative_prompt": default_negative_prompt(panel.get("negative_prompt", ""), style_negative_prompt),
                     "aspect_ratio": panel.get("aspect_ratio", "custom"),
                     "camera": panel.get("camera", {}),
                     "information_density": panel.get("information_density", {}),
@@ -561,6 +754,7 @@ def panel_jobs(storyboard: dict[str, Any], output_dir: Path, fallback_reference:
                     "text_image_relationship": panel.get("text_image_relationship", ""),
                     "foreshadowing": panel.get("foreshadowing", {}),
                     "style_anchors": panel.get("style_anchors", []),
+                    "resolved_style_anchors": resolved_style_anchors,
                     "character_refs": panel.get("character_refs", []),
                     "prop_refs": panel.get("prop_refs", []),
                     "location_refs": panel.get("location_refs", []),
@@ -1021,6 +1215,72 @@ def write_missing_panels(output_dir: Path, jobs: list[dict[str, Any]], results: 
     )
 
 
+def write_contact_sheet(output_dir: Path, jobs: list[dict[str, Any]], results: list[dict[str, Any]]) -> Path | None:
+    image_jobs = [
+        job
+        for job in jobs
+        if Path(str(job.get("output_path", ""))).exists()
+        and Path(str(job.get("output_path", ""))).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+    ]
+    if not image_jobs:
+        return None
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+
+        thumb_w, thumb_h = 220, 330
+        label_h = 32
+        margin = 16
+        gap = 12
+        columns = min(4, max(1, len(image_jobs)))
+        rows = (len(image_jobs) + columns - 1) // columns
+        width = margin * 2 + columns * thumb_w + (columns - 1) * gap
+        height = margin * 2 + rows * (thumb_h + label_h) + (rows - 1) * gap
+        sheet = Image.new("RGB", (width, height), (246, 244, 238))
+        draw = ImageDraw.Draw(sheet)
+        font = ImageFont.load_default()
+        results_by_panel = {str(result.get("panel_id")): result for result in results if isinstance(result, dict)}
+        for index, job in enumerate(image_jobs):
+            path = Path(str(job.get("output_path", "")))
+            row, col = divmod(index, columns)
+            x = margin + col * (thumb_w + gap)
+            y = margin + row * (thumb_h + label_h + gap)
+            with Image.open(path) as image:
+                image = image.convert("RGB")
+                image.thumbnail((thumb_w, thumb_h))
+                paste_x = x + (thumb_w - image.width) // 2
+                paste_y = y + (thumb_h - image.height) // 2
+                sheet.paste(image, (paste_x, paste_y))
+            panel_id = str(job.get("panel_id") or "")
+            status = str(results_by_panel.get(panel_id, {}).get("status") or "unknown")
+            draw.rectangle([x, y, x + thumb_w - 1, y + thumb_h - 1], outline=(70, 70, 70), width=1)
+            draw.text((x, y + thumb_h + 6), f"{panel_id}  {status}", fill=(25, 25, 25), font=font)
+        sheet_path = output_dir / "render_contact_sheet.jpg"
+        sheet.save(sheet_path, quality=92)
+        return sheet_path
+    except Exception:
+        return None
+
+
+def write_experiment_marker(output_dir: Path, reasons: list[str], storyboard_path: Path) -> None:
+    if not reasons:
+        return
+    (output_dir / "UNAPPROVED_EXPERIMENT.json").write_text(
+        json.dumps(
+            {
+                "experimental": True,
+                "approved_for_production": False,
+                "reasons": reasons,
+                "source_storyboard": str(storyboard_path.resolve()),
+                "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
 def merge_batch_outputs(output_dir: Path, all_jobs: list[dict[str, Any]], all_results: list[dict[str, Any]]) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     for job in all_jobs:
@@ -1043,6 +1303,7 @@ def merge_batch_outputs(output_dir: Path, all_jobs: list[dict[str, Any]], all_re
         encoding="utf-8",
     )
     write_missing_panels(output_dir, all_jobs, all_results)
+    write_contact_sheet(output_dir, all_jobs, all_results)
 
 
 def main() -> int:
@@ -1083,14 +1344,22 @@ def main() -> int:
         action="store_true",
         help="Allow a real image backend to render an unlocked storyboard",
     )
+    parser.add_argument(
+        "--allow-full-batch-before-render-qa",
+        action="store_true",
+        help="Allow more than 3 real render jobs before render_qa approval; use only for experiments",
+    )
     args = parser.parse_args()
 
     storyboard = json.loads(args.storyboard.read_text(encoding="utf-8"))
+    experiment_reasons: list[str] = []
     if args.backend != "manual" and not args.allow_unapproved:
         error = approval_error(args.storyboard, storyboard)
         if error:
             print(f"ERROR: {error}")
             return 1
+    elif args.backend != "manual" and args.allow_unapproved:
+        experiment_reasons.append("real image backend rendered with --allow-unapproved")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     fallback_reference = args.fallback_reference
@@ -1101,6 +1370,21 @@ def main() -> int:
         jobs = jobs[args.offset : args.offset + args.limit]
     elif args.offset:
         jobs = jobs[args.offset :]
+    if (
+        args.backend != "manual"
+        and len(jobs) > MAX_UNAPPROVED_REAL_RENDER_JOBS
+        and not args.allow_full_batch_before_render_qa
+        and not gate_is_approved(project_dir_for_storyboard(args.storyboard), "render_qa")
+    ):
+        print(
+            "ERROR: Refusing full batch render before render_qa approval. "
+            f"Render at most {MAX_UNAPPROVED_REAL_RENDER_JOBS} calibration/key panels first, "
+            "record review in 07_renders/render_qa.json, and approve render_qa. "
+            "Use --allow-full-batch-before-render-qa only for experimental runs."
+        )
+        return 1
+    if args.backend != "manual" and args.allow_full_batch_before_render_qa and len(jobs) > MAX_UNAPPROVED_REAL_RENDER_JOBS:
+        experiment_reasons.append("full real render batch ran before render_qa approval")
 
     renderers = {
         "manual": render_manual,
@@ -1145,6 +1429,8 @@ def main() -> int:
             encoding="utf-8",
         )
         write_missing_panels(args.output_dir, jobs, results)
+        write_contact_sheet(args.output_dir, jobs, results)
+    write_experiment_marker(args.output_dir, experiment_reasons, args.storyboard)
     print(f"Wrote {len(jobs)} render jobs and {len(results)} results to {args.output_dir}")
     return 0
 

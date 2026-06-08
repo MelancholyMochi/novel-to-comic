@@ -23,6 +23,10 @@ def camera_for(panel: dict) -> dict:
     return camera if isinstance(camera, dict) else {}
 
 
+def content_prompt_for(panel: dict) -> str:
+    return str(panel.get("content_prompt") or panel.get("prompt") or "")
+
+
 def collect_layout_panel_ids(layout_grid: object) -> list[str]:
     if not isinstance(layout_grid, dict):
         return []
@@ -138,7 +142,7 @@ def validate_crop_safety(
     if not isinstance(crop_allowed, list) or not any(str(item).strip() for item in crop_allowed):
         errors.append(f"Panel {panel_id} crop_safety.crop_allowed must list background/atmosphere regions that edges may crop")
 
-    prompt = str(panel.get("prompt", "") if isinstance(panel, dict) else "").lower()
+    prompt = content_prompt_for(panel if isinstance(panel, dict) else {}).lower()
     if "safe area" not in prompt and "fully inside" not in prompt and "do not crop" not in prompt:
         errors.append(f"Panel {panel_id} prompt must state how key subjects stay inside the safe area")
 
@@ -720,7 +724,7 @@ def validate(data: dict, require_character_refs: bool = False) -> list[str]:
                         value = scene_continuity.get(key)
                         if not value:
                             errors.append(f"Panel {panel_id} scene_continuity missing {key}")
-                    prompt_text = str(panel.get("prompt", "")).lower()
+                    prompt_text = content_prompt_for(panel).lower()
                     location = location_by_id.get(str(loc_id), {})
                     anchors = []
                     prompt_anchor = location.get("prompt_anchor")
@@ -939,7 +943,7 @@ def quality_warnings(data: dict) -> list[str]:
             is_dialogue_or_close = bool(panel.get("dialogue") or camera_for(panel).get("shot_size") in {"medium", "close_up", "extreme_close_up"})
             if is_continuing_scene and is_dialogue_or_close and not isinstance(scene_continuity, dict):
                 warnings.append(f"Panel {panel_id} continues {loc_id} but lacks scene_continuity; scene may disappear")
-            prompt_text = str(panel.get("prompt", "")).lower()
+            prompt_text = content_prompt_for(panel).lower()
             location = location_by_id.get(loc_id, {})
             anchors = []
             if location.get("prompt_anchor"):
@@ -1018,7 +1022,7 @@ def quality_warnings(data: dict) -> list[str]:
         else:
             warnings.append(f"Panel {panel_id} missing information_density object")
 
-        prompt_text = str(panel.get("prompt", "")).lower()
+        prompt_text = content_prompt_for(panel).lower()
         negative_text = str(panel.get("negative_prompt", "")).lower()
         missing_text_bans = [term for term in TEXT_BAN_TERMS if term not in negative_text]
         if missing_text_bans:
@@ -1061,6 +1065,7 @@ def quality_warnings(data: dict) -> list[str]:
                 "composition",
                 "action",
                 "director_reason",
+                "content_prompt",
                 "prompt",
             )
         ).lower()

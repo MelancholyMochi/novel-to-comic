@@ -397,7 +397,9 @@ Use this structure for `storyboard.json`. Keep IDs stable across batches.
           },
           "sfx": ["string"],
           "lettering_space": "top_left | top_right | bottom_left | bottom_right | center | none",
-          "prompt": "string",
+          "content_prompt": "story/camera/continuity prompt without style words",
+          "style_prompt": "optional panel-local style exception only; normally empty",
+          "prompt": "legacy combined prompt; new storyboards should use content_prompt",
           "negative_prompt": "string",
           "continuity_dependencies": ["string"],
           "continuity_changes": ["string"],
@@ -452,3 +454,4 @@ Use this structure for `storyboard.json`. Keep IDs stable across batches.
 - `crop_safety.must_not_crop` must protect faces, hands, core props, action contact points, and lettering clearance when relevant.
 - Panel prompts for polygon layouts must tell the image model to keep focal subjects fully inside the safe area and allow edge cropping only on background/atmosphere.
 - Prompts should describe the image only; keep page-layout instructions separate unless the image backend needs them.
+- New storyboards should separate style from story: put action, camera, setting, continuity, composition, and text-safe space in `content_prompt`; put project style in `style_anchors`/style bible; keep `style_prompt` for rare panel-local style exceptions. Legacy `prompt` is accepted for older files.

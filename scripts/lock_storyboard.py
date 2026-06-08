@@ -11,9 +11,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from approval_gates import unapproved_gates
 from project_paths import find_artifact, render_package_dir
 from validate_storyboard import quality_warnings, validate
 
+
+REQUIRED_LOCK_GATES = ("style_sample", "character_design", "anchor_assets", "page_plan", "storyboard_prompts")
 
 OPTIONAL_PROJECT_FILES = (
     "project_brief.json",
@@ -44,6 +47,19 @@ def storyboard_sha256(data: dict[str, Any]) -> str:
 
 def write_json(path: Path, data: dict[str, Any]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def write_experiment_marker(path: Path, reason: str, source: Path) -> None:
+    write_json(
+        path / "UNAPPROVED_EXPERIMENT.json",
+        {
+            "experimental": True,
+            "approved_for_production": False,
+            "reason": reason,
+            "source": str(source.resolve()),
+            "created_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        },
+    )
 
 
 def resolve_paths(target: Path, storyboard_arg: Path | None, package_arg: Path | None) -> tuple[Path, Path, Path]:
@@ -86,9 +102,15 @@ def prompt_lines(storyboard: dict[str, Any], digest: str) -> list[str]:
                 camera_text = ", ".join(f"{key}: {value}" for key, value in camera.items() if value)
                 if camera_text:
                     lines.append(f"Camera: {camera_text}")
-            prompt = panel.get("prompt", "")
+            prompt = panel.get("content_prompt") or panel.get("prompt", "")
+            style_prompt = panel.get("style_prompt", "")
+            style_anchors = panel.get("style_anchors", [])
             negative_prompt = panel.get("negative_prompt", "")
-            lines.extend(["", "Prompt:", "", str(prompt), ""])
+            lines.extend(["", "Content prompt:", "", str(prompt), ""])
+            if style_prompt:
+                lines.extend(["Style prompt:", "", str(style_prompt), ""])
+            if style_anchors:
+                lines.extend(["Style anchors:", "", ", ".join(str(anchor) for anchor in style_anchors), ""])
             if negative_prompt:
                 lines.extend(["Negative prompt:", "", str(negative_prompt), ""])
     return lines
@@ -114,6 +136,11 @@ def main() -> int:
     parser.add_argument("--approved-by", default="human", help="Name or role approving the storyboard")
     parser.add_argument("--notes", default="", help="Approval notes")
     parser.add_argument("--fail-on-warnings", action="store_true", help="Refuse to lock if quality warnings are present")
+    parser.add_argument(
+        "--allow-unapproved-gates",
+        action="store_true",
+        help="Allow locking without required production gate approvals; use only for experiments or legacy samples",
+    )
     parser.add_argument("--force", action="store_true", help="Overwrite an existing render package for a changed storyboard")
     args = parser.parse_args()
 
@@ -135,6 +162,17 @@ def main() -> int:
         if args.fail_on_warnings:
             print("ERROR: Refusing to lock because --fail-on-warnings was set.")
             return 1
+    missing_gates = unapproved_gates(project_dir, REQUIRED_LOCK_GATES)
+    if missing_gates and not args.allow_unapproved_gates:
+        print(
+            "ERROR: Refusing to lock storyboard before required production gates are approved: "
+            + ", ".join(missing_gates)
+        )
+        print(
+            "Run scripts/approval_gates.py status, finish the named stages, and approve them with --confirm-dod. "
+            "Use --allow-unapproved-gates only for experimental or legacy packages."
+        )
+        return 1
 
     digest = storyboard_sha256(storyboard)
     approval_path = package_dir / "storyboard_approval.json"
@@ -152,8 +190,11 @@ def main() -> int:
 
     package_dir.mkdir(parents=True, exist_ok=True)
     approved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    is_experimental = bool(missing_gates and args.allow_unapproved_gates)
     approval = {
-        "approved": True,
+        "approved": not is_experimental,
+        "experimental": is_experimental,
+        "approved_for_production": not is_experimental,
         "approved_at": approved_at,
         "approved_by": args.approved_by,
         "notes": args.notes,
@@ -161,17 +202,21 @@ def main() -> int:
         "source_storyboard": str(storyboard_path.resolve()),
         "locked_storyboard": str(locked_storyboard_path.resolve()),
         "warnings": warnings,
+        "missing_gate_approvals": missing_gates if is_experimental else [],
     }
 
     write_json(locked_storyboard_path, storyboard)
     write_json(approval_path, approval)
     (package_dir / "prompts.md").write_text("\n".join(prompt_lines(storyboard, digest)).rstrip() + "\n", encoding="utf-8")
     copied_files = copy_optional_project_files(project_dir, package_dir)
+    if is_experimental:
+        write_experiment_marker(package_dir, f"missing gate approvals: {', '.join(missing_gates)}", storyboard_path)
 
     manifest = {
         "package_version": 1,
         "created_at": approved_at,
-        "approved": True,
+        "approved": not is_experimental,
+        "experimental": is_experimental,
         "storyboard_sha256": digest,
         "storyboard": "storyboard.locked.json",
         "approval": "storyboard_approval.json",
