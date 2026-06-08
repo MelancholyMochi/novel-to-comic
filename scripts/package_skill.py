@@ -19,6 +19,7 @@ DEFAULT_EXCLUDES = [
     ".gitignore",
     ".skillignore",
     "README.md",
+    "docs/",
     "projects/",
     "webapp/",
     "renders/",

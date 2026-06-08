@@ -8,6 +8,7 @@ __pycache__/
 .gitignore
 .skillignore
 README.md
+docs/
 
 # Personal/project production outputs.
 projects/

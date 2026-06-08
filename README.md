@@ -1,54 +1,46 @@
 # Novel To Comic
 
-`novel-to-comic` is a Codex skill for adapting prose into comic production artifacts. It uses a route-first workflow and a compact default directing reference so quick cover/concept/storyboard work does not pay the token cost of the full production pipeline.
+[![CI](https://github.com/MelancholyMochi/novel-to-comic/actions/workflows/ci.yml/badge.svg)](https://github.com/MelancholyMochi/novel-to-comic/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-```text
-source text
--> route selection
--> project brief -> style samples -> character refs -> anchor refs -> page plan -> storyboard prompts -> render QA -> page assembly
-```
+Turn prose into comic storyboards, panel prompts, approval-gated render packages, and assembled manga/webtoon pages.
 
-The goal is not to make illustrated prose. The goal is to create a comic director layer before image generation, using only the amount of workflow needed for the current request.
-
-The default directing reference is `references/comic_directing.md`. It consolidates the core beat, pacing, camera, metaphor, text-image, continuity, and review checks that used to be spread across several larger reference files. Deeper production references are still available, but should be loaded only when the route needs them.
-
-## Routes
-
-| Route | Use when | Typical outputs |
-|---|---|---|
-| Cover | Make the cover before the interior comic | `09_cover/cover_brief.md`, `09_cover/cover_concepts.json`, `09_cover/cover_prompts.md` |
-| Lite | Explore direction quickly | `04_page_plan/adaptation_notes.md`, `04_page_plan/director_draft.md` |
-| Visual Development | Lock visual consistency before pages | `01_style/`, `02_characters/`, `03_anchors/` |
-| Storyboard | Build pages/panels without rendering | `04_page_plan/page_plan.json`, `05_storyboard/storyboard.json`, `05_storyboard/review.md` |
-| Production | Prepare real rendering | approved gates, `06_production/render_package/`, `07_renders/` |
-| Render/Layout | Render or assemble approved pages | `07_renders/`, `08_pages/` |
-
-## Example Outputs
-
-Sample assembled pages from the render/layout workflow:
+`novel-to-comic` is a Codex skill for adapting novels, chapters, and prose scenes into production-ready comic artifacts. It acts like a comic director before image generation: it plans beats, page rhythm, camera logic, continuity, visual anchors, render QA, and final page assembly.
 
 | Page 8 | Page 11 |
 |---|---|
 | ![Sample comic page 8](examples/images/sample-page-08.png) | ![Sample comic page 11](examples/images/sample-page-11.png) |
 
-## Install
+More examples and artifact details: [Showcase](docs/showcase.md).
+
+## Why It Exists
+
+Image models can make striking panels, but long-form comics need more than isolated images. This skill adds the missing production layer:
+
+- Route-first workflows for covers, lite direction, storyboards, production, and page assembly.
+- Approval gates for style samples, character refs, anchors, page plans, prompts, render QA, and final pages.
+- Structured storyboard JSON, style contracts, character/prop refs, render manifests, and page exports.
+- Local helper scripts that work even when image generation is disabled.
+
+## Quick Start
 
 Clone this repository into your Codex skills directory:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/novel-to-comic.git ~/.codex/skills/novel-to-comic
-```
-
-Install the helper dependency:
-
-```bash
+git clone https://github.com/MelancholyMochi/novel-to-comic.git ~/.codex/skills/novel-to-comic
 cd ~/.codex/skills/novel-to-comic
 python3 -m pip install -r requirements.txt
 ```
 
+Run the no-API smoke test:
+
+```bash
+python3 scripts/smoke_test.py
+```
+
 Then restart Codex or refresh skills so `$novel-to-comic` is available.
 
-## Invoke In Codex
+## Use It In Codex
 
 ```text
 Use $novel-to-comic to adapt this chapter into a 6-page black-and-white horror manga sample. Follow the production workflow: project brief, style samples, character refs, anchor refs, page plan, storyboard prompts, render QA, and page assembly. Use the horror_manga_bw preset.
@@ -65,6 +57,27 @@ Lite direction:
 ```text
 Use $novel-to-comic to adapt this scene into a quick comic director draft. Keep it lightweight: beat map, character sketch, and 1-page panel rhythm only.
 ```
+
+```text
+source text
+-> route selection
+-> project brief -> style samples -> character refs -> anchor refs -> page plan -> storyboard prompts -> render QA -> page assembly
+```
+
+The goal is not illustrated prose. The goal is a reusable comic director layer that chooses only the amount of workflow needed for the current request.
+
+The default directing reference is `references/comic_directing.md`. It consolidates the core beat, pacing, camera, metaphor, text-image, continuity, and review checks that used to be spread across several larger reference files. Deeper production references are still available, but should be loaded only when the route needs them.
+
+## Routes
+
+| Route | Use when | Typical outputs |
+|---|---|---|
+| Cover | Make the cover before the interior comic | `09_cover/cover_brief.md`, `09_cover/cover_concepts.json`, `09_cover/cover_prompts.md` |
+| Lite | Explore direction quickly | `04_page_plan/adaptation_notes.md`, `04_page_plan/director_draft.md` |
+| Visual Development | Lock visual consistency before pages | `01_style/`, `02_characters/`, `03_anchors/` |
+| Storyboard | Build pages/panels without rendering | `04_page_plan/page_plan.json`, `05_storyboard/storyboard.json`, `05_storyboard/review.md` |
+| Production | Prepare real rendering | approved gates, `06_production/render_package/`, `07_renders/` |
+| Render/Layout | Render or assemble approved pages | `07_renders/`, `08_pages/` |
 
 ## Verify
 
