@@ -23,6 +23,14 @@ The default directing reference is `references/comic_directing.md`. It consolida
 | Production | Prepare real rendering | approved gates, `06_production/render_package/`, `07_renders/` |
 | Render/Layout | Render or assemble approved pages | `07_renders/`, `08_pages/` |
 
+## Example Outputs
+
+Sample assembled pages from the render/layout workflow:
+
+| Page 8 | Page 11 |
+|---|---|
+| ![Sample comic page 8](examples/images/sample-page-08.png) | ![Sample comic page 11](examples/images/sample-page-11.png) |
+
 ## Install
 
 Clone this repository into your Codex skills directory:
